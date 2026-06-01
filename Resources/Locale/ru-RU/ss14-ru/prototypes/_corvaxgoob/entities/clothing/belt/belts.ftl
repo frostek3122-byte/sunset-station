@@ -7,3 +7,5 @@ ent-ClothingBeltSurgicalBoard = магнитная доска хирурга
 ent-ClothingBeltSurgicalBoardFilled = { ent-ClothingBeltSurgicalBoard }
     .desc = { ent-ClothingBeltSurgicalBoard.desc }
     .suffix = Заполненный
+ent-ClothingBeltScience = science belt
+    .desc = A enlarged belt for various tools that can also support weight G.O.R.I.L.L.A. gauntlet.

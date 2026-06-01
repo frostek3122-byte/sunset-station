@@ -17,6 +17,7 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Shared.Fluids;
 
@@ -344,6 +345,9 @@ public abstract class SharedAbsorbentSystem : EntitySystem
         }
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
+
+        // Sunset - Achievement trigger: count every time the mop tool is used on a puddle (RealHero).
+        RaiseLocalEvent(new AchievementTriggerEvent("puddle_cleaned", user, target));
 
         // Goobstation fix mopping sounds
         // Always play the sound at the puddle's coordinates to prevent cutoff when entity is deleted

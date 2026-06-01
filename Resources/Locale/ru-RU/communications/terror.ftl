@@ -2,3 +2,4 @@ terror-dragon = Внимание, экипаж! Похоже, что кто-то
 terror-revenant = Внимание, экипаж! Похоже, что кто-то с вашей станции неожиданно вышел на связь с потусторонней энергией в ближнем космосе.
 terror-slaughter-demon = Внимание, экипаж! Похоже, что кто-то с вашей станции неожиданно вышел на связь с кровожадным пожирателем людей в ближнем космосе.
 terror-lone-operative = Внимание, экипаж! Похоже, что кто-то с вашей станции неожиданно вышел на связь с конкурирующей корпорацией в ближнем космосе.
+terror-wraith = Attention crew, it appears that someone on your station has made an unexpected communication with a vengeful spirit in nearby space.

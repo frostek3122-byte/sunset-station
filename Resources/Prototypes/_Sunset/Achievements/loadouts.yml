@@ -1,0 +1,93 @@
+- type: entity
+  parent: ClothingNeckGoldmedal
+  id: ClothingNeckAchievementMedal
+  name: achievement medal
+  description: A custom medal for crewmates who have completed a station achievement.
+
+- type: loadout
+  id: AchievementMedal
+  equipment:
+    neck: ClothingNeckAchievementMedal
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: WelcomeToTheStation
+
+- type: loadout
+  id: PGSherRPS
+  equipment:
+    belt: ClothingBeltMilitaryWebbing
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: PGSher
+
+- type: loadout
+  id: AchievementOmegaSoap
+  storage:
+    back:
+    - SoapOmega
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: UnfunnyClown
+
+- type: loadout
+  id: AchievementSurvivalBook
+  storage:
+    back:
+    - BookRandom
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: Survivor
+
+- type: loadout
+  id: AchievementHealthAnalyzer
+  storage:
+    back:
+    - HandheldHealthAnalyzer
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: RockBottom
+
+- type: loadout
+  id: AchievementCarpSuit
+  storage:
+    back:
+    - ClothingOuterSuitCarp
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: CarpoLover
+
+- type: loadout
+  id: AchievementClownMedal
+  storage:
+    back:
+    - ClothingNeckClownmedal
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: Hater
+
+- type: loadout
+  id: AchievementDragonFigurine
+  storage:
+    back:
+    - ToyFigurineSpaceDragon
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: Trap
+
+- type: loadout
+  id: AchievementCane
+  storage:
+    back:
+    - Cane
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: WhereIsMyLeg
+
+- type: loadout
+  id: AchievementCorporateLaw
+  storage:
+    back:
+    - BookSpaceLaw
+  effects:
+  - !type:AchievementLoadoutEffect
+    achievement: MainStationThreat

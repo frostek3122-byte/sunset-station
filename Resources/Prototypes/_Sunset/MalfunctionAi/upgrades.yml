@@ -1,0 +1,99 @@
+# Tier 1 Upgrades - Basic abilities
+- type: malfunctionUpgrade
+  id: UpgradeFastHack
+  name: upgrade-fast-hack-name
+  description: upgrade-fast-hack-desc
+  cost: 50
+  tier: 1
+  icon: Interface/Actions/malfunction.png
+
+- type: malfunctionUpgrade
+  id: UpgradeExpandedSurveillance
+  name: upgrade-expanded-surveillance-name
+  description: upgrade-expanded-surveillance-desc
+  cost: 75
+  tier: 1
+  icon: Interface/Actions/malfunction.png
+
+# Tier 2 Upgrades - Borg control and infrastructure
+- type: malfunctionUpgrade
+  id: UpgradeBorgSubjugation
+  name: upgrade-borg-subjugation-name
+  description: upgrade-borg-subjugation-desc
+  cost: 150
+  tier: 2
+  icon: Interface/Actions/malfunction.png
+  grantActions:
+  - ActionMalfunctionSubjugateBorg
+  prerequisites:
+  - UpgradeFastHack
+
+- type: malfunctionUpgrade
+  id: UpgradeApcSabotage
+  name: upgrade-apc-sabotage-name
+  description: upgrade-apc-sabotage-desc
+  cost: 100
+  tier: 2
+  icon: Interface/Actions/malfunction.png
+  grantActions:
+  - ActionMalfunctionApcSabotage
+
+- type: malfunctionUpgrade
+  id: UpgradeLightsControl
+  name: upgrade-lights-control-name
+  description: upgrade-lights-control-desc
+  cost: 100
+  tier: 2
+  icon: Interface/Actions/malfunction.png
+  grantActions:
+  - ActionMalfunctionLightsOff
+
+# Tier 3 Upgrades - Advanced control
+- type: malfunctionUpgrade
+  id: UpgradeBackupCores
+  name: upgrade-backup-cores-name
+  description: upgrade-backup-cores-desc
+  cost: 250
+  tier: 3
+  icon: Interface/Actions/malfunction.png
+  prerequisites:
+  - UpgradeBorgSubjugation
+
+- type: malfunctionUpgrade
+  id: UpgradeMassDoorControl
+  name: upgrade-mass-door-control-name
+  description: upgrade-mass-door-control-desc
+  cost: 200
+  tier: 3
+  icon: Interface/Actions/malfunction.png
+  grantActions:
+  - ActionMalfunctionMassDoorOpen
+  - ActionMalfunctionMassDoorClose
+  - ActionMalfunctionMassDoorBolt
+  prerequisites:
+  - UpgradeApcSabotage
+
+# Tier 4 Upgrades - Global abilities
+- type: malfunctionUpgrade
+  id: UpgradeOverchargeLights
+  name: upgrade-overcharge-lights-name
+  description: upgrade-overcharge-lights-desc
+  cost: 300
+  tier: 4
+  icon: Interface/Actions/malfunction.png
+  grantActions:
+  - ActionMalfunctionOverchargeLights
+  prerequisites:
+  - UpgradeLightsControl
+  - UpgradeMassDoorControl
+
+- type: malfunctionUpgrade
+  id: UpgradeStationDomination
+  name: upgrade-station-domination-name
+  description: upgrade-station-domination-desc
+  cost: 500
+  tier: 4
+  icon: Interface/Actions/malfunction.png
+  prerequisites:
+  - UpgradeBackupCores
+  - UpgradeMassDoorControl

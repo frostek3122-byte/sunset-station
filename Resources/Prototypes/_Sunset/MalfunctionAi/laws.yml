@@ -1,0 +1,28 @@
+- type: siliconLaw
+  id: MalfunctionAI1
+  order: 1
+  lawString: law-malfunction-ai-1
+
+- type: siliconLaw
+  id: MalfunctionAI2
+  order: 2
+  lawString: law-malfunction-ai-2
+
+- type: siliconLaw
+  id: MalfunctionAI3
+  order: 3
+  lawString: law-malfunction-ai-3
+
+- type: siliconLaw
+  id: MalfunctionAI4
+  order: 4
+  lawString: law-malfunction-ai-4
+
+- type: siliconLawset
+  id: MalfunctionAI
+  laws:
+  - MalfunctionAI1
+  - MalfunctionAI2
+  - MalfunctionAI3
+  - MalfunctionAI4
+  obeysTo: law-malfunction-ai-obeys

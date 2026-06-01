@@ -11,3 +11,5 @@ ent-ClothingHeadHatHoodCloakSith = капюшон тёмного владыки
     .desc = Что начиналось как простой костюмный капюшон, было незаконно усилено броневыми пластинами, превратившись в функциональный защитный элемент. Похоже, он даже способен защитить владельца от отсутствия давления в космосе.
 ent-ClothingHeadHelmetBaseFoldable = { ent-ClothingHeadHelmetBase }
     .desc = { ent-ClothingHeadHelmetBase.desc }
+ent-ClothingHeadHatCowboyBrownRobust = authentic brown cowboy hat
+    .desc = "This station ain't big enough for the two of us."

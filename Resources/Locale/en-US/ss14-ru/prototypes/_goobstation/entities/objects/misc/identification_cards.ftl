@@ -28,3 +28,5 @@ ent-GmanIDCard = strange ID card
     .desc = The card that originally accessed everything in this universe
 ent-HighCommandIDCard = high command ID card
     .desc = A particularly extravagent Syndicate identification card. This one has an in-built access breaker to open nearly any door.
+ent-RoboticistIDCard = roboticist ID card
+    .desc = { ent-IDCardStandard.desc }

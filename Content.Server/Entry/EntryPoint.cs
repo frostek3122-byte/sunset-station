@@ -139,6 +139,7 @@ using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Afk;
+using Content.Server.Achievements;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection;
 using Content.Server.Database;
@@ -158,6 +159,7 @@ using Content.Server.ServerInfo;
 using Content.Server.ServerUpdates;
 using Content.Server.Voting.Managers;
 using Content.Shared.CCVar;
+using Content.Shared.Achievements;
 using Content.Shared.Kitchen;
 using Content.Shared.Localizations;
 using Robust.Server;
@@ -235,6 +237,11 @@ namespace Content.Server.Entry
 
                 logManager.GetSawmill("Storage").Level = LogLevel.Info;
                 logManager.GetSawmill("db.ef").Level = LogLevel.Info;
+                // Sunset: the hub and launchers constantly poll the /status and /info HTTP endpoints
+                // and frequently abort the connection mid-response (ECONNRESET/WSAECONNABORTED),
+                // which RobustToolbox's StatusHost logs as a full Error + stack trace. This is benign
+                // network noise, so silence it here (RobustToolbox is a submodule we don't touch).
+                logManager.GetSawmill("statushost.http").Level = LogLevel.Fatal;
 
                 IoCManager.Resolve<IAdminLogManager>().Initialize();
                 IoCManager.Resolve<IConnectionManager>().Initialize();
@@ -253,6 +260,7 @@ namespace Content.Server.Entry
                 _watchlistWebhookManager.Initialize();
                 IoCManager.Resolve<JobWhitelistManager>().Initialize();
                 IoCManager.Resolve<PlayerRateLimitManager>().Initialize();
+                IoCManager.Resolve<ISharedAchievementsManager>().Initialize();
             }
         }
 

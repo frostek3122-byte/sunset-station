@@ -21,12 +21,12 @@ heretic-ability-fail-target-no-mind = Цель не имеет души!
 heretic-cosmic-rune-fail-star-mark = Заблокировано звездной меткой!
 heretic-cosmic-rune-fail-unlinked = Нет связанной руны!
 heretic-cosmic-rune-fail-range = Слишком далеко!
-heretic-magicitem-examine = [color=yellow]Позволяет использовать продвинутые заклинания при удержании или экипировке.[/color]
+heretic-magicitem-examine =  [color=yellow]Позволяет использовать продвинутые заклинания при удержании или экипировке.[/color]
 mansus-grasp-trigger-fail = Что-то мешает вам активировать это!
 
 ## blade
 
-heretic-blade-examine = [color=yellow]Использование этого клинка в руке разрушит его и телепортирует вас из опасности.[/color]
+heretic-blade-examine =  [color=yellow]Использование этого клинка в руке разрушит его и телепортирует вас из опасности.[/color]
 heretic-blade-use = Клинок разбивается, и вы ощущаете, как голоса уносят вас прочь.
 heretic-riposte-used = Контратака применена!
 heretic-riposte-available = Контратака доступна!
@@ -35,8 +35,8 @@ heretic-cant-shoot = Я не могу использовать { THE($entity) } 
 ## paths exclusive
 
 heretic-rust-mark-itembreak = { $name } рассыпается в пыль!
-heretic-blade-void-examine = [color=cyan]Пока в большой близости есть хотя бы один помеченный язычник, вы можете телепортироваться за его спину, не ломая клинок.[/color]
-mansus-infused-item-examine = [color=purple]Само присутствие этого предмета заставляет вас дрожать. А стоит ли его вообще брать?[/color]
+heretic-blade-void-examine =  [color=cyan]Пока в большой близости есть хотя бы один помеченный язычник, вы можете телепортироваться за его спину, не ломая клинок.[/color]
+mansus-infused-item-examine =  [color=purple]Само присутствие этого предмета заставляет вас дрожать. А стоит ли его вообще брать?[/color]
 
 ## mansus link
 
@@ -52,6 +52,7 @@ heretic-livingheart-offstation = Оно { $state }, вне станции, { $di
 heretic-livingheart-onstation = Оно { $state }, { $direction }!
 heretic-livingheart-unknown = Оно... не в этом измерении реальности.
 heretic-livingheart-faraway = Оно { $state }, чрезвычайно далеко!
+heretic-stargaze-obliterate-other = You see { $uid } engulfed in the scorching wrath of the cosmos. For a moment, you see their silhouette flail in agony before fading to mere atoms.
 eretic-stargaze-obliterate-other = Вы видите, как { $uid } поглощается испепеляющим гневом космоса. На мгновение вы замечаете его силуэт, корчащийся в агонии, прежде чем он рассыпается в атомы.
 heretic-stargaze-obliterate-user = САМА СИЛА КОСМОСА ИЗЛИВАЕТСЯ НА ВАШУ ПЛОТЬ. ОБЖАГИЮЩИЕ ВОЛНЫ ОХВАТЫВАЮТ ВАШЕ ТЕЛО, РАЗДИРАЯ ЕГО НА ЧАСТИ. ВО МГНОВЕНИЕ ВЫ АННИГИЛИРУЕТЕ, ПРЕВРАЩАЕТЕСЬ В ТО, ЧЕМ ВСЕГДА БЫЛИ — В ПЫЛЬ...
 heretic-stargazer-reset-consciousness = ЭТО ДЕЙСТВИЕ НЕОБРАТИМО ИЗМЕНИТ СОЗНАНИЕ ВАШЕГО ЗВЁЗДНОГО НАБЛЮДАТЕЛЯ! Используйте снова, чтобы подтвердить.

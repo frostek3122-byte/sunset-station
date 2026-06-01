@@ -12,6 +12,7 @@ inspect-part-status-conjunction3 = Это{ " " }
 inspect-part-status-and = и{ " " }
 inspect-part-status-you = { "" }
 inspect-part-status-their = { "" }
+
 # inspect-part-status-you = Ваша
 # inspect-part-status-their = Их
 

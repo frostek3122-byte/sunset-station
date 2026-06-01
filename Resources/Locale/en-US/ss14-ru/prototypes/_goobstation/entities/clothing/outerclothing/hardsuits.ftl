@@ -14,3 +14,5 @@ ent-ClothingOuterVoidsuitSecurity = security hardsuit
     .desc = A light hardsuit with an in-built plate carrier to provide moderate protection while remaining mobile.
 ent-ClothingOuterHardsuitHeadOfSecurityExperimental = FI-52 "Honor Guard" parade hardsuit
     .desc = A special hardsuit that protects against hazardous, low pressure environments. Has an experimental inbuilt stimulant autoinjector system.
+ent-ClothingOuterHardsuitExperimentalNanorep = NTX5-Mirrorduss
+    .desc = A crude, reinforced exosuit of dark composite plating, its surface etched with faint Bluespace circuitry that pulses with a dim, shifting glow.

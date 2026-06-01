@@ -81,6 +81,11 @@ ui-options-hud-theme-ashen = Пепел
 ui-options-hud-layout-default = Стандартный
 ui-options-hud-layout-separated = Разделённый
 ui-options-vp-stretch = Растянуть изображение для соответствия окну игры
+ui-options-vp-remove-letterbox = Убрать чёрные полосы по бокам (растянуть вид на весь экран)
+ui-options-vp-remove-letterbox-tooltip =
+    Растягивает игровой экран на всю высоту окна и убирает чёрные полосы по бокам,
+    которые появляются на широких (не квадратных) мониторах. Фактически включает
+    «растянуть изображение» и «подгон по вертикали» одновременно.
 ui-options-vp-scale = Фиксированный масштаб окна игры:
 ui-options-vp-scale-value = x{ $scale }
 ui-options-vp-integer-scaling = Использовать целочисленное масштабирование (может вызывать появление чёрных полос/обрезания)

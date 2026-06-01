@@ -5,3 +5,6 @@ language-Cheval-description = Лошадинный язык.
 language-Revolutionary-name = Liberé
 chat-language-Revolutionary-name = Liberé
 language-Revolutionary-description = Утончённый и замысловатый тайный язык революционеров. Никто не заподозрит вас.
+language-Gruntish-name = Gruntish
+chat-language-Gruntish-name = Gruntish
+language-Gruntish-description = To the casual observer, this language is an incomprehensible mess of broken Japanese and grunting sounds and swares, to the Oni And Yowie its semi sensable.

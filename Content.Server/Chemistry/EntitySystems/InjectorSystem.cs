@@ -37,10 +37,12 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Forensics;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared._CorvaxGoob.Skills;
+using Robust.Shared.Player;
 using Content.Server._CorvaxGoob.Skills;
 using Robust.Shared.Timing; // Goobstation
 using System.Linq; // Goobstation

@@ -47,6 +47,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Roles;
+using Content.Shared.Achievements;
 using Content.Shared.GameTicking.Prototypes;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -244,6 +245,8 @@ namespace Content.Shared.GameTicking
             public bool Observer;
 
             public bool Connected;
+
+            public RoundAchievementInfo[] Achievements = [];
         }
 
         public string GamemodeTitle { get; }

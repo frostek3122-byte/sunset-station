@@ -17,6 +17,7 @@ research-technology-weapon-plasma-rifle = Экспериментальная п�
 research-technology-medical-defense = Медицинское Контрольное Снаряжение
 research-technology-ripley-mkii = Рипли MK-II
 research-technology-clarke = Кларк
+research-technology-plumbing = Plumbing Technologies
 research-technology-gygax = Гигакс
 research-technology-durand = Дюранд
 research-technology-explosive-mech-ammunition = Взрывные Боеприпасы для меха

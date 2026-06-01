@@ -45,6 +45,7 @@ public sealed class LightBlurOverlay : Overlay
 
         var target = beforeOverlay.EnlargedLightTarget;
         // Yeah that's all this does keep walkin.
-        _clyde.BlurRenderTarget(args.Viewport, target, _blurTarget, args.Viewport.Eye, 14f * 5f);
+        // Higher blur radius = softer, more atmospheric falloff for sun/roof/tile-emission light.
+        _clyde.BlurRenderTarget(args.Viewport, target, _blurTarget, args.Viewport.Eye, 14f * 7f);
     }
 }

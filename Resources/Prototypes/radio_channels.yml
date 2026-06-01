@@ -60,7 +60,7 @@
 - type: radioChannel
   id: CentCom
   name: chat-radio-centcom
-  keycode: 'ц' # CorvaxGoob-Loc
+  keycode: 'ц' # SunSet-Loc
   frequency: 1337
   color: "#2681a5"
   longRange: true
@@ -68,58 +68,58 @@
 - type: radioChannel
   id: Command
   name: chat-radio-command
-  keycode: 'к' # CorvaxGoob-Loc
+  keycode: 'к' # SunSet-Loc
   frequency: 1353
   color: "#fcdf03"
 
 - type: radioChannel
   id: Engineering
   name: chat-radio-engineering
-  keycode: 'и' # CorvaxGoob-Loc
+  keycode: 'и' # SunSet-Loc
   frequency: 1357
   color: "#ff733c"
 
 - type: radioChannel
   id: Medical
   name: chat-radio-medical
-  keycode: 'м' # CorvaxGoob-Loc
+  keycode: 'м' # SunSet-Loc
   frequency: 1355
   color: "#57b8f0"
 
 - type: radioChannel
   id: Science
   name: chat-radio-science
-  keycode: 'н' # CorvaxGoob-Loc
+  keycode: 'н' # SunSet-Loc
   frequency: 1351
   color: "#cd7ccd"
 
 - type: radioChannel
   id: Security
   name: chat-radio-security
-  keycode: 'о' # CorvaxGoob-Loc
+  keycode: 'б' # SunSet-Loc
   frequency: 1359
   color: "#ff4242"
 
 - type: radioChannel
   id: Service
   name: chat-radio-service
-  keycode: 'с' # CorvaxGoob-Loc
+  keycode: 'с' # SunSet-Loc
   frequency: 1349
   color: "#539c00"
 
 - type: radioChannel
   id: Supply
   name: chat-radio-supply
-  keycode: 'п' # CorvaxGoob-Loc
+  keycode: 'п' # SunSet-Loc
   frequency: 1347
   color: "#b48b57"
 
 - type: radioChannel
   id: Syndicate
   name: chat-radio-syndicate
-  keycode: 'т' # CorvaxGoob-Loc
+  keycode: 'г' # SunSet-Loc
   frequency: 1213
-  color: "#8f4a4b"
+  color: "#541717"
   longRange: true
 
 - type: radioChannel
@@ -145,7 +145,7 @@
 - type: radioChannel
   id: Freelance
   name: chat-radio-freelance
-  keycode: 'f'
+  keycode: 'в'
   frequency: 1984
   color: "#f6ce64"
   # long range since otherwise it'd defeat the point of a handheld radio independent of telecomms

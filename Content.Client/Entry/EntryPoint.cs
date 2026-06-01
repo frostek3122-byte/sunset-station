@@ -120,6 +120,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
+using Content.Client.Achievements;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
 using Content.Client.DebugMon;
@@ -160,6 +161,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
 using Content.Client._White.ItemSlotRenderer;
+using Content.Shared.Achievements;
 
 namespace Content.Client.Entry
 {
@@ -189,6 +191,7 @@ namespace Content.Client.Entry
         [Dependency] private readonly GhostKickManager _ghostKick = default!;
         [Dependency] private readonly ExtendedDisconnectInformationManager _extendedDisconnectInformation = default!;
         [Dependency] private readonly JobRequirementsManager _jobRequirements = default!;
+        [Dependency] private readonly ISharedAchievementsManager _achievements = default!;
         [Dependency] private readonly ContentLocalizationManager _contentLoc = default!;
         [Dependency] private readonly ContentReplayPlaybackManager _playbackMan = default!;
         [Dependency] private readonly IResourceManager _resourceManager = default!;
@@ -263,6 +266,7 @@ namespace Content.Client.Entry
             _ghostKick.Initialize();
             _extendedDisconnectInformation.Initialize();
             _jobRequirements.Initialize();
+            _achievements.Initialize();
             _playbackMan.Initialize();
             _clientsidePlaytimeManager.Initialize();
 
@@ -272,6 +276,24 @@ namespace Content.Client.Entry
             _configManager.SetCVar("interface.resolutionAutoScaleLowerCutoffX", 520);
             _configManager.SetCVar("interface.resolutionAutoScaleLowerCutoffY", 240);
             _configManager.SetCVar("interface.resolutionAutoScaleMinimum", 0.5f);
+
+            // Softer, more atmospheric lighting: blur the lightmap a bit more than the engine default
+            // (0.001) so lamp light/shadow edges fade smoothly instead of looking hard-edged.
+            // OverrideDefault is used (not SetCVar) so it never clobbers a value the player set themselves
+            // and stays in sync with the lighting-quality dropdown (which toggles light.blur on/off).
+            _configManager.OverrideDefault(CVars.LightBlurFactor, 0.002f);
+
+            // Lavaland / FTL black-screen fix.
+            // When entering Lavaland (or riding the mining shuttle that FTL-docks there), the client
+            // briefly sees a desynced transform hierarchy: sprites are still registered in the
+            // outpost grid's render tree while their parent has already changed. The engine's sprite
+            // render loop then logs "[WARN] system.transform: Target entity (...) not in transform
+            // hierarchy while calling GetRelativePositionRotation." once PER SPRITE, PER FRAME.
+            // The warning itself is harmless and self-corrects within a tick, but the per-frame flood
+            // stalls rendering and blacks out the screen. We can't touch RobustToolbox, so instead we
+            // raise the threshold of the engine "system.transform" sawmill to Error on the client,
+            // which suppresses the warn spam (and thus the black screen) without hiding real errors.
+            _logManager.GetSawmill("system.transform").Level = LogLevel.Error;
         }
 
         public override void Shutdown()

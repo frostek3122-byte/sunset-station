@@ -51,6 +51,7 @@ JobNavyOfficer = офицер ЦК
 JobNavyOfficerUndercover = офицер под прикрытием
 JobNavyCaptain = капитан ВКФ
 JobDiplomat = дипломат NanoTrasen
+JobRoboticist = Roboticist
 JobGovernmentMan = G-Man
 JobConquest = конквест
 JobInspector = инспектор ЦК

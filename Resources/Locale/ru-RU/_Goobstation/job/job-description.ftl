@@ -5,7 +5,6 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-
 # Navy
 
 job-description-navy-officer-undercover = Выполняйте поставленные задачи, устраняйте назначенные цели. Удачи.
@@ -28,4 +27,5 @@ job-description-hecu = Выполняйте приказы вашего руко
 # Misc
 
 job-description-conquest = Будь готов к моему приходу, червь.
+job-description-roboticist = Build and maintain borgs and mechs. Keep the AI in check.
 job-description-mercenarycaptain = Отдавайте приказы другим наёмникам. Служите мышцами самому щедрому заказчику. То, что сейчас это NanoTrasen, не значит, что позже это не изменится.

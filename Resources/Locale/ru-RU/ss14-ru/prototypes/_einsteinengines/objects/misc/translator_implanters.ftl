@@ -52,3 +52,6 @@ ent-SchechiTranslatorImplanter = имплантер
 ent-NewKinPidginTranslatorImplanter = имплантер
     .suffix = Переводчик Ка'ракк
     .desc = { ent-BaseTranslatorImplanter.desc }
+ent-GruntishTranslatorImplanter = { ent-BaseTranslatorImplanter }
+    .suffix = Gruntish
+    .desc = { ent-BaseTranslatorImplanter.desc }

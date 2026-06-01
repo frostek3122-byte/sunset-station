@@ -16,3 +16,5 @@ ent-TeslaCoilCircuitboard = катушка теслы (машинная плат
 ent-RadiationCollectorCircuitboard = коллектор радиации (машинная плата)
     .desc = { ent-BaseMachineCircuitboard.desc }
     .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-PlumbingPumpCircuitboard = liquid pump board
+    .desc = { ent-BaseMachineCircuitboard.desc }

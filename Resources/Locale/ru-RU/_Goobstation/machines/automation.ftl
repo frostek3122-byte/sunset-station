@@ -1,3 +1,12 @@
+signal-port-name-powered = Powered
+signal-port-description-powered = This port is invoked with HIGH or LOW depending on the machine's power being switched on or off.
+signal-port-name-plumbing-input = Plumbing: Input
+signal-port-description-plumbing-input = A plumbing automation slot to pump liquids into.
+signal-port-name-plumbing-output = Plumbing: Output
+signal-port-description-plumbing-output = A plumbing automation slot to pump liquids out of.
+signal-port-name-plumbing-dispenser = Plumbing: Dispenser
+signal-port-description-plumbing-dispenser = A plumbing automation slot to pump liquids into or out of a dispenser's beaker.
+
 # Роботизированная рука
 
 signal-port-name-input-machine = Предмет: Машина ввода
@@ -76,6 +85,8 @@ signal-port-name-automation-slot-gas-tank = Слот: Баллон
 signal-port-description-automation-slot-gas-tank = Автоматизированный слот для газовой емкости.
 signal-port-name-rad-empty = Пусто
 signal-port-description-rad-empty = Выдает сигнал HIGH, если емкость отсутствует или заполнена менее чем на 33%, в остальных случаях - LOW.
+signal-port-name-automation-slot-bottles = Item: Bottles Slot
+signal-port-description-automation-slot-bottles = An automation slot for a ChemMaster's pill or liquid bottle.
 signal-port-name-rad-low = Низкий
 signal-port-description-rad-low = Выдает сигнал HIGH, если емкость заполнена менее чем на 66%, в остальных случаях - LOW.
 signal-port-name-rad-full = Полный

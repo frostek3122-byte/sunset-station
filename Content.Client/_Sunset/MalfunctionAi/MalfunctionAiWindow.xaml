@@ -1,0 +1,44 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+               Title="Malfunction AI Control"
+               MinSize="600 400"
+               SetSize="800 600">
+    <BoxContainer Orientation="Vertical" Margin="10">
+        <!-- Header: Points Display -->
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 10">
+            <Label Name="PointsLabel" Text="Processing Points: 0" FontColorOverride="#00FF00" />
+            <Control MinSize="20 0" />
+            <Label Name="SpentPointsLabel" Text="Spent: 0" FontColorOverride="#888888" />
+        </BoxContainer>
+
+        <PanelContainer MinSize="0 2" />
+
+        <!-- Main Content: Split between Upgrades and Info -->
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+            <!-- Left: Upgrades List -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 0 10 0">
+                <Label Text="Available Upgrades" FontColorOverride="#FFAA00" Margin="0 0 0 5" />
+                <ScrollContainer VerticalExpand="True">
+                    <BoxContainer Name="UpgradesContainer" Orientation="Vertical" />
+                </ScrollContainer>
+            </BoxContainer>
+
+            <!-- Right: Objectives and Backup Cores -->
+            <BoxContainer Orientation="Vertical" MinSize="250 0">
+                <!-- Objectives -->
+                <Label Text="Objectives" FontColorOverride="#FFAA00" Margin="0 0 0 5" />
+                <ScrollContainer MinSize="0 150" Margin="0 0 0 10">
+                    <BoxContainer Name="ObjectivesContainer" Orientation="Vertical" />
+                </ScrollContainer>
+
+                <PanelContainer MinSize="0 2" Margin="0 5" />
+
+                <!-- Backup Cores -->
+                <Label Text="Backup Cores" FontColorOverride="#FFAA00" Margin="0 0 0 5" />
+                <ScrollContainer VerticalExpand="True">
+                    <BoxContainer Name="BackupCoresContainer" Orientation="Vertical" />
+                </ScrollContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

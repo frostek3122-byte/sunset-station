@@ -65,6 +65,11 @@ knowledge-path-rust-s7-desc =
     Твой Ржавый Клинок теперь наносит токсический урон по врагам и ускоряет гниение трупов.
     Позволяет ржаветь укреплённые и шахтёрские стены.
 knowledge-path-rust-s8-name = Энтропийный Хвост
+knowledge-path-rust-s8-rust-charge-name = Rust Charge
+knowledge-path-rust-s8-rust-charge-desc =
+    The hills sparkled now, as I neared them my mind began to wander. I quickly regained my resolve and pushed forward, this last leg would be the most treacherous.
+    
+    Grants you Rust Charge, a targeted action that can only be cast on a rusted tile. It charges you forward, destroying any rusted objects you come into contact with, it will also deal high damage to others and rust around you during the charge.
 knowledge-path-rust-s8-desc =
     Коррозия была неудержима. Ржавчина — неудовлетворима. Кузнец ушёл, а ты держишь его клинок. Чемпионы надежды, Приносящий Ржавчину близок!
     

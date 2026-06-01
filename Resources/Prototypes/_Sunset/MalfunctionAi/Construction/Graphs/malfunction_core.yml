@@ -1,0 +1,42 @@
+# Construction graph for Malfunction AI Core
+- type: constructionGraph
+  id: MalfunctionAiCore
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: assembly
+      steps:
+      - material: Plasteel
+        amount: 30
+        doAfter: 5
+
+  - node: assembly
+    entity: MalfunctionAiCoreAssembly
+    edges:
+    - to: wired
+      steps:
+      - material: ReinforcedGlass
+        amount: 10
+        doAfter: 3
+
+  - node: wired
+    edges:
+    - to: finished
+      steps:
+      - tool: Screwing
+        doAfter: 2
+
+  - node: finished
+    entity: MalfunctionAiCore
+
+# Assembly entity
+- type: entity
+  parent: BaseStructure
+  id: MalfunctionAiCoreAssembly
+  name: malfunction AI core assembly
+  description: An incomplete Malfunction AI core.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    state: computer

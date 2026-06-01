@@ -30,3 +30,5 @@ ent-BulletPistolSilver = пуля (.45 серебряная)
     .desc = { ent-BaseBullet.desc }
 ent-BulletFlock = шоковый болт
     .desc = { ent-BaseBullet.desc }
+ent-ProjectileMonkeyDart = monkey-thrown dart
+    .desc = { ent-BaseBullet.desc }

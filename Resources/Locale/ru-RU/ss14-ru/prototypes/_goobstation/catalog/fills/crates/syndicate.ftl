@@ -14,3 +14,6 @@ ent-CratePizzaParty = доставка пиццы в случае катастр
     .suffix = Бомбы
 ent-CrateSyndicateUndetermined = ящик с неопределённым комплектом Синдиката
     .desc = Содержит комплект Синдиката. Какой именно — ещё неизвестно.
+ent-CrateSyndicateStarterKit = basic operative bundle
+    .desc = Contains everything an operative needs to wreak havoc.
+    .suffix = Filled

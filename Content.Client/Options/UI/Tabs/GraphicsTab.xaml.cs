@@ -98,6 +98,16 @@ public sealed partial class GraphicsTab : Control
                 new OptionDropDownCVar<float>.ValueOption(2.00f, Loc.GetString("ui-options-scale-200")),
             ]);
 
+        // One-click "remove the black bars on the sides". Registered before the stretch/vertical-fit
+        // checkboxes so that on Apply it takes priority and stays consistent with them.
+        Control.AddOption(new OptionRemoveLetterbox(
+            Control,
+            _cfg,
+            RemoveLetterboxCheckBox,
+            ViewportStretchCheckBox,
+            ViewportVerticalFitCheckBox,
+            UpdateViewportSettingsVisibility));
+
         var vpStretch = Control.AddOptionCheckBox(CCVars.ViewportStretch, ViewportStretchCheckBox);
         var vpVertFit = Control.AddOptionCheckBox(CCVars.ViewportVerticalFit, ViewportVerticalFitCheckBox);
         Control.AddOptionSlider(
@@ -238,6 +248,78 @@ public sealed partial class GraphicsTab : Control
                 return QualityMedium;
 
             return QualityHigh;
+        }
+    }
+
+    /// <summary>
+    /// Single user-friendly toggle that removes the black "letterbox" bars on the sides of the viewport
+    /// (visible on widescreen monitors). It simply bundles <see cref="CCVars.ViewportStretch"/> and
+    /// <see cref="CCVars.ViewportVerticalFit"/>: when both are on, the viewport is fit to the window
+    /// height and stretched horizontally to fill the screen, so no side bars remain.
+    /// </summary>
+    private sealed class OptionRemoveLetterbox : BaseOption
+    {
+        private readonly IConfigurationManager _cfg;
+        private readonly CheckBox _checkBox;
+        private readonly CheckBox _stretchCheckBox;
+        private readonly CheckBox _verticalFitCheckBox;
+
+        public OptionRemoveLetterbox(
+            OptionsTabControlRow controller,
+            IConfigurationManager cfg,
+            CheckBox checkBox,
+            CheckBox stretchCheckBox,
+            CheckBox verticalFitCheckBox,
+            Action onChanged) : base(controller)
+        {
+            _cfg = cfg;
+            _checkBox = checkBox;
+            _stretchCheckBox = stretchCheckBox;
+            _verticalFitCheckBox = verticalFitCheckBox;
+
+            _checkBox.OnToggled += _ =>
+            {
+                // Mirror the state onto the advanced checkboxes so the UI stays consistent
+                // and the dependent controls' visibility updates immediately.
+                var on = _checkBox.Pressed;
+                _stretchCheckBox.Pressed = on;
+                _verticalFitCheckBox.Pressed = on;
+                onChanged();
+                ValueChanged();
+            };
+        }
+
+        private bool BarsRemoved =>
+            _cfg.GetCVar(CCVars.ViewportStretch) && _cfg.GetCVar(CCVars.ViewportVerticalFit);
+
+        private static bool DefaultBarsRemoved =>
+            CCVars.ViewportStretch.DefaultValue && CCVars.ViewportVerticalFit.DefaultValue;
+
+        public override void LoadValue()
+        {
+            _checkBox.Pressed = BarsRemoved;
+        }
+
+        public override void SaveValue()
+        {
+            var on = _checkBox.Pressed;
+            _cfg.SetCVar(CCVars.ViewportStretch, on);
+            _cfg.SetCVar(CCVars.ViewportVerticalFit, on);
+        }
+
+        public override void ResetToDefault()
+        {
+            _checkBox.Pressed = DefaultBarsRemoved;
+        }
+
+        public override bool IsModified()
+        {
+            return _checkBox.Pressed != BarsRemoved;
+        }
+
+        public override bool IsModifiedFromDefault()
+        {
+            return _checkBox.Pressed != DefaultBarsRemoved;
         }
     }
 

@@ -13,12 +13,15 @@ using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Changeling.GameTicking.Rules;
 using Content.Goobstation.Server.Devil.GameTicking.Rules;
 using Content.Goobstation.Server.Shadowling.Rules;
+using Content.Server._Sunset.MalfunctionAi.Components;
+using Content.Server._Sunset.MalfunctionAi.Systems;
 using Content.Server.Administration.Managers;
 using Content.Server.Antag;
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Mind.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -29,6 +32,7 @@ public sealed partial class GoobAdminVerbSystem
 {
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly IAdminManager _admin = default!;
+    [Dependency] private readonly MalfunctionAiSystem _malfunctionAi = default!;
 
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
     {
@@ -99,6 +103,24 @@ public sealed partial class GoobAdminVerbSystem
             Message = Loc.GetString("admin-verb-make-shadowling"),
         };
         args.Verbs.Add(shadowling);
+
+        // Sunset - Malfunction AI (only for Station AIs)
+        if (HasComp<StationAiHeldComponent>(args.Target))
+        {
+            Verb malfunctionAi = new()
+            {
+                Text = Loc.GetString("admin-verb-text-make-malfunction-ai"),
+                Category = VerbCategory.Antag,
+                Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/Actions/malfunction.png")),
+                Act = () =>
+                {
+                    _malfunctionAi.MakeMalfunctionAi(args.Target);
+                },
+                Impact = LogImpact.High,
+                Message = Loc.GetString("admin-verb-make-malfunction-ai"),
+            };
+            args.Verbs.Add(malfunctionAi);
+        }
     }
 
     public bool AntagVerbAllowed(GetVerbsEvent<Verb> args, [NotNullWhen(true)] out ICommonSession? target)

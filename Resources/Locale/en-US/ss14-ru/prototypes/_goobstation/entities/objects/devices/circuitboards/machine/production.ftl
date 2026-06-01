@@ -10,3 +10,5 @@ ent-TeslaCoilCircuitboard = tesla coil board
     .desc = { ent-BaseMachineCircuitboard.desc }
 ent-RadiationCollectorCircuitboard = radiation collector board
     .desc = { ent-BaseMachineCircuitboard.desc }
+ent-PlumbingPumpCircuitboard = liquid pump board
+    .desc = { ent-BaseMachineCircuitboard.desc }

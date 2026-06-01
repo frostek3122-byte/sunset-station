@@ -18,6 +18,8 @@ spellbook-spellblade-desc =
     Пространственно-временной: режет быстрее, но слабее, и проклинает цель, нанося задержанные удары.
 spellbook-everfull-mug-name = Бесконечная кружка
 spellbook-everfull-mug-desc = Волшебная кружка, которую можно наполнить оминизином по желанию. Отличный источник лечения.
+spellbook-echo-katana-name = Echo Katana
+spellbook-echo-katana-desc = Modified Spider Clan energy katana, imbued with hyper-sonic magic. Able to dash a decent distance, slicing anyone on your path. Can't dash while lying down.
 spellbook-cryo-katana-name = Крио-катана
 spellbook-cryo-katana-desc = Модифицированная энергетическая катана клана Паука, пропитанная магией холода. Замораживает цель при ударе, замедляя её. Может совершать короткий рывок, разрезая всё на пути. Нельзя использовать рывок лёжа.
 spellbook-skates-name = Волшебные ролики

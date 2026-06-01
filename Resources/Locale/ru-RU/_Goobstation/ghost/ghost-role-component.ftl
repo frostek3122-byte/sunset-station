@@ -71,6 +71,9 @@ ghost-role-lead-intern-name = Глава стажёров ЦентКом
 ghost-role-intern-desc = Ты стажёр ЦентКом, плохо оплачиваемый, голодный, с большой студенческой задолженностью, но других вариантов нет, так что лучше слушайся!
 ghost-role-intern-rules = Следуй приказам, данным тебе [color=yellow][bold]Представителем NanoTrasen[/bold][/color] и ЦентКом, защищай командование, слушайся Главу стажёров.
 ghost-role-lead-intern-rules = Следуй приказам, данным тебе [color=yellow][bold]Представителем NanoTrasen[/bold][/color] и ЦентКом, защищай командование, отдавай приказы другим стажёрам.
+# cargo bingle
+ghost-role-cargo-bingle-name = Cargo bingle
+ghost-role-cargo-bingle-desc = Serve the Nanotrasen Representative and their interests, do not injure crew members, help cargo and the station.
 ghost-role-information-alien-tourist-name = Инопланетный Турист
 ghost-role-information-alien-tourist-description = Осматривай станцию. Пялься на людей. Получи пулю от офицера с коротким поводком.
 
@@ -108,3 +111,4 @@ roles-wizard-name-token = Волшебник (Токен)
 ghost-role-information-ancient-rogue-king-name-token = Древний ксено король-отступник (Токен)
 roles-slaughter-demon-name-token = Демон резни (Токен)
 roles-laughter-demon-name-token = Демон смеха (Токен)
+ghost-role-information-wraith-name-token = Wraith (Token)

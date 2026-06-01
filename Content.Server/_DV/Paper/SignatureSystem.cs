@@ -14,6 +14,7 @@ using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Shared.Player;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Server._DV.Paper;
 
@@ -98,6 +99,9 @@ public sealed class SignatureSystem : EntitySystem
 
             var evSignSucessfulEvent = new SignSuccessfulEvent(paper, signer); // Goobstation - Devil Antagonist
             RaiseLocalEvent(paper, ref evSignSucessfulEvent); // Goobstation - Devil Antagonist
+
+            // Sunset - Achievement trigger for document signing
+            RaiseLocalEvent(new AchievementTriggerEvent("document_signed", signer, paper));
 
             return true;
         }

@@ -263,6 +263,8 @@ public sealed partial class DevilSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("devil-exorcised", ("target", Name(devil))), devil, PopupType.LargeCaution);
         _condemned.StartCondemnation(target, behavior: CondemnedBehavior.Banish, doFlavor: false);
 
+        // Sunset - Achievement trigger for banishing devil with bible
+        RaiseLocalEvent(new Content.Shared.Achievements.AchievementTriggerEvent("bible_banish_devil", args.User, target));
     }
 
     #endregion

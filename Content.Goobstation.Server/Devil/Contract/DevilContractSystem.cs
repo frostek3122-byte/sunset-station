@@ -237,6 +237,12 @@ public sealed partial class DevilContractSystem : EntitySystem
     {
         UpdateContractWeight(contract);
         DoContractEffects(contract);
+
+        // Sunset - Achievement trigger for devil contract
+        if (contract.Comp.Signer != null)
+        {
+            RaiseLocalEvent(new Content.Shared.Achievements.AchievementTriggerEvent("devil_contract", contract.Comp.Signer.Value, contract.Owner));
+        }
     }
 
     #endregion

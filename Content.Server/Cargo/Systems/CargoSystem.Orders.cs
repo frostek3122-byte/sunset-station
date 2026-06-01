@@ -121,6 +121,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Server.Cargo.Systems
 {
@@ -395,6 +396,9 @@ namespace Content.Server.Cargo.Systems
             _adminLogger.Add(LogType.Action,
                 LogImpact.Low,
                 $"{ToPrettyString(player):user} approved order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}] on account {order.Account} with balance at {accountBalance}");
+
+            // Sunset - Achievement trigger for cargo orders
+            RaiseLocalEvent(new AchievementTriggerEvent("cargo_order_credits", player, uid, Amount: cost));
 
             orderDatabase.Orders[component.Account].Remove(order);
             UpdateBankAccount((station.Value, bank), -cost, order.Account);

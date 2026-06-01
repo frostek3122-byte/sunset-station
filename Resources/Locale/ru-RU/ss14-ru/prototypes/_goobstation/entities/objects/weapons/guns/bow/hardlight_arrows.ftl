@@ -16,3 +16,5 @@ ent-ArrowXray = рентгеновская стрела
     .desc = Стрела, сделанная из твёрдого света. Пробивает всё на своём пути.
 ent-ArrowBee = пчелиная стрела
     .desc = Стрела, сделанная из твёрдого света. Призывает разъярённых пчёл.
+ent-ArrowIon = ion arrow
+    .desc = An arrow made from hardlight. causes EMP on hit.

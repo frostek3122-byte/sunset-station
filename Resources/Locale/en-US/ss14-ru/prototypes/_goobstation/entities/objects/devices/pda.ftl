@@ -28,3 +28,5 @@ ent-SyndiPDANukie = syndicate PDA
     .desc = Ok, time to be a productive member of- oh cool I'm a bad guy time to kill people!
 ent-HighCommandPDA = high commander PDA
     .desc = An ordinary syndicate PDA, adorned with gilded symbols. It's owner is clearly of a higher standing.
+ent-RoboticistPDA = roboticist PDA
+    .desc = It's covered with failed ambitions.

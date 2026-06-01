@@ -119,6 +119,7 @@ using Content.Server.Stack;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
+using Content.Shared.Body.Part;
 using Content.Shared.Chemistry;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
@@ -127,6 +128,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Robust.Shared.Player;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
@@ -145,6 +147,8 @@ using Robust.Server.GameObjects;
 using Content.Shared.Whitelist;
 using Content.Shared.Destructible;
 using Content.Shared.Clothing.EntitySystems;
+using Content.Shared.Achievements; // Sunset - Achievements
+using Content.Shared.Mobs.Components; // Sunset - Achievements
 
 namespace Content.Server.Nutrition.EntitySystems;
 
@@ -400,6 +404,16 @@ public sealed class FoodSystem : EntitySystem
 
             // log successful force feed
             _adminLogger.Add(LogType.ForceFeed, LogImpact.Medium, $"{ToPrettyString(entity.Owner):user} forced {ToPrettyString(args.User):target} to eat {ToPrettyString(entity.Owner):food}");
+
+            // Sunset - Achievement trigger for feeding strange pill
+            if (TryComp<MetaDataComponent>(entity.Owner, out var meta))
+            {
+                var prototypeId = meta.EntityPrototype?.ID ?? "";
+                if (prototypeId.Contains("Pill") && (prototypeId.Contains("Strange") || prototypeId.Contains("Romerol")))
+                {
+                    RaiseLocalEvent(new Shared.Achievements.AchievementTriggerEvent("strange_pill_fed", args.User, args.Target.Value, prototypeId));
+                }
+            }
         }
         else
         {
@@ -415,6 +429,13 @@ public sealed class FoodSystem : EntitySystem
         foreach (var utensil in utensils)
         {
             _utensil.TryBreak(utensil, args.User);
+        }
+
+        // Sunset - Achievement trigger for eating any organ (Cannibal).
+        // Repeats count, so this fires for every organ consumed regardless of its source.
+        if (HasComp<OrganComponent>(entity.Owner))
+        {
+            RaiseLocalEvent(new AchievementTriggerEvent("eat_organ", args.User, entity.Owner));
         }
 
         args.Repeat = !forceFeed;

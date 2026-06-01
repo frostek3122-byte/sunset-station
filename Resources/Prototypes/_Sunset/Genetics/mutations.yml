@@ -1,0 +1,270 @@
+# SPDX-FileCopyrightText: 2026 sunset-station contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Brand-new genetic mutations for the genetics system. Each lives in a unique structural-enzyme (SE)
+# block and expresses itself once that block reaches the tier threshold.
+
+# ---- Powers ----
+
+- type: mutation
+  id: GeneVoidLungs
+  name: mutation-void-lungs-name
+  description: mutation-void-lungs-desc
+  block: 5
+  tier: Major
+  instability: 15
+  components:
+  # Immune to low pressure damage AND no longer needs to breathe, so vacuum can't suffocate the carrier.
+  - type: PressureImmunity
+  - type: BreathingImmunity
+
+- type: mutation
+  id: GeneNightEyes
+  name: mutation-night-eyes-name
+  description: mutation-night-eyes-desc
+  block: 12
+  tier: Intermediate
+  instability: 10
+  components:
+  - type: NightVision
+
+- type: mutation
+  id: GeneIronRetina
+  name: mutation-iron-retina-name
+  description: mutation-iron-retina-desc
+  block: 23
+  tier: Minor
+  instability: 5
+  components:
+  - type: FlashImmunity
+
+- type: mutation
+  id: GeneXrayEyes
+  name: mutation-xray-eyes-name
+  description: mutation-xray-eyes-desc
+  block: 8
+  tier: Major
+  instability: 12
+  components:
+  - type: UltraVision
+
+- type: mutation
+  id: GeneSureFooted
+  name: mutation-sure-footed-name
+  description: mutation-sure-footed-desc
+  block: 15
+  tier: Minor
+  instability: 5
+  components:
+  - type: NoSlip
+
+- type: mutation
+  id: GeneShockImmunity
+  name: mutation-shock-immunity-name
+  description: mutation-shock-immunity-desc
+  block: 18
+  tier: Intermediate
+  instability: 8
+  components:
+  - type: Insulated
+    coefficient: 0
+
+- type: mutation
+  id: GeneThermalResistance
+  name: mutation-thermal-resistance-name
+  description: mutation-thermal-resistance-desc
+  block: 27
+  tier: Major
+  instability: 12
+  components:
+  - type: GeneThermal
+
+- type: mutation
+  id: GeneHulk
+  name: mutation-hulk-name
+  description: mutation-hulk-desc
+  block: 3
+  tier: Major
+  instability: 25
+  components:
+  # No laser eyes. Unarmed hits stay punchy but no longer pulp bones/limbs instantly:
+  # fistDamageMultiplier is "+1" internally (1 => x2), bonus blunt capped at 6 (~11 total with the base punch).
+  # Structural damage only matters against objects/walls, so it doesn't affect mob limbs.
+  - type: Hulk
+    laserEyes: false
+    fistDamageMultiplier: 1
+    maxBonusFistDamage: 6
+    structuralDamage:
+      types:
+        Structural: 100
+  # Hulk's huge hands can't wear gloves.
+  - type: GeneBlockedSlots
+    slots: GLOVES
+
+- type: mutation
+  id: GeneGlow
+  name: mutation-glow-name
+  description: mutation-glow-desc
+  block: 21
+  tier: Minor
+  instability: 5
+  components:
+  - type: GeneticGlow
+
+- type: mutation
+  id: GeneFleetFooted
+  name: mutation-fleet-footed-name
+  description: mutation-fleet-footed-desc
+  block: 9
+  tier: Intermediate
+  instability: 10
+  components:
+  - type: GeneticSpeed
+    walkModifier: 1.3
+    sprintModifier: 1.3
+
+- type: mutation
+  id: GeneRegeneration
+  name: mutation-regeneration-name
+  description: mutation-regeneration-desc
+  block: 38
+  tier: Major
+  instability: 15
+  components:
+  # Strong, always-on regeneration. damageCap 0 means it keeps healing no matter how hurt the carrier is
+  # (the old cap of 100 stopped healing exactly when it was needed most). The organic split makes it knit
+  # wounds across every damaged body part instead of one lump.
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    splitBehavior: SplitEnsureAllDamagedAndOrganic
+    damage:
+      groups:
+        Brute: -2
+        Burn: -2
+        Airloss: -2
+        Toxin: -1
+
+- type: mutation
+  id: GeneTelekinesis
+  name: mutation-telekinesis-name
+  description: mutation-telekinesis-desc
+  block: 6
+  tier: Major
+  instability: 20
+  actions:
+  - ActionGeneTelekinesis
+
+- type: mutation
+  id: GenePyrokinesis
+  name: mutation-pyrokinesis-name
+  description: mutation-pyrokinesis-desc
+  block: 24
+  tier: Major
+  instability: 20
+  actions:
+  - ActionGenePyrokinesis
+
+# Passive defensive gene (no active ability): shrugs off cold and low pressure.
+- type: mutation
+  id: GeneCryokinesis
+  name: mutation-cryokinesis-name
+  description: mutation-cryokinesis-desc
+  block: 33
+  tier: Major
+  instability: 15
+  components:
+  - type: PressureImmunity
+  - type: GeneThermal
+    coldOnly: true
+
+- type: mutation
+  id: GeneGigantism
+  name: mutation-gigantism-name
+  description: mutation-gigantism-desc
+  block: 36
+  tier: Intermediate
+  # Giants are genetically sturdier: their bulk lowers overall instability.
+  instability: -10
+  components:
+  - type: GeneticSize
+    scale: 1.5
+
+- type: mutation
+  id: GeneDwarfism
+  name: mutation-dwarfism-name
+  description: mutation-dwarfism-desc
+  block: 39
+  tier: Minor
+  # Dwarfism strains the genome, adding instability.
+  instability: 10
+  components:
+  - type: GeneticSize
+    scale: 0.75
+
+# ---- Diseases ----
+
+- type: mutation
+  id: GeneClumsiness
+  name: mutation-clumsiness-name
+  description: mutation-clumsiness-desc
+  block: 34
+  disease: true
+  instability: -8
+  components:
+  - type: Clumsy
+
+- type: mutation
+  id: GeneMutism
+  name: mutation-mutism-name
+  description: mutation-mutism-desc
+  block: 41
+  disease: true
+  instability: -8
+  components:
+  - type: Muted
+
+- type: mutation
+  id: GenePacifism
+  name: mutation-pacifism-name
+  description: mutation-pacifism-desc
+  block: 48
+  disease: true
+  instability: -10
+  components:
+  - type: Pacified
+
+- type: mutation
+  id: GeneDeafness
+  name: mutation-deafness-name
+  description: mutation-deafness-desc
+  block: 44
+  disease: true
+  instability: -8
+  components:
+  - type: Deaf
+
+- type: mutation
+  id: GeneBlindness
+  name: mutation-blindness-name
+  description: mutation-blindness-desc
+  block: 51
+  disease: true
+  instability: -12
+  components:
+  - type: PermanentBlindness
+
+- type: mutation
+  id: GeneRadioactive
+  name: mutation-radioactive-name
+  description: mutation-radioactive-desc
+  block: 30
+  disease: true
+  instability: -6
+  components:
+  - type: RadiationSource
+    intensity: 2
+    slope: 1

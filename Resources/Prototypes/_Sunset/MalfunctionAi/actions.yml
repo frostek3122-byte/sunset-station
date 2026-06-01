@@ -1,0 +1,109 @@
+# Open Malfunction AI window action
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionOpenWindow
+  name: action-malfunction-open-window
+  description: action-malfunction-open-window-desc
+  components:
+  - type: InstantAction
+    icon: Interface/Actions/malfunction.png
+    event: !type:MalfunctionOpenWindowEvent
+
+# Subjugate borg action
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionSubjugateBorg
+  name: action-malfunction-subjugate-borg
+  description: action-malfunction-subjugate-borg-desc
+  components:
+  - type: EntityTargetAction
+    icon:
+      sprite: Interface/Actions/actions_borg.rsi
+      state: state-laws
+    useDelay: 10
+    range: 10
+    event: !type:MalfunctionSubjugateBorgEvent
+
+# Mass door control actions
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionMassDoorOpen
+  name: action-malfunction-mass-door-open
+  description: action-malfunction-mass-door-open-desc
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Structures/Doors/Airlocks/Standard/basic.rsi
+      state: open
+    useDelay: 30
+    event: !type:MalfunctionMassDoorControlEvent
+      open: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionMassDoorClose
+  name: action-malfunction-mass-door-close
+  description: action-malfunction-mass-door-close-desc
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Structures/Doors/Airlocks/Standard/basic.rsi
+      state: closed
+    useDelay: 30
+    event: !type:MalfunctionMassDoorControlEvent
+      open: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionMassDoorBolt
+  name: action-malfunction-mass-door-bolt
+  description: action-malfunction-mass-door-bolt-desc
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Structures/Doors/Airlocks/Standard/basic.rsi
+      state: closed
+    useDelay: 30
+    event: !type:MalfunctionMassDoorBoltEvent
+      bolt: true
+
+# Lights off action
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionLightsOff
+  name: action-malfunction-lights-off
+  description: action-malfunction-lights-off-desc
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Structures/Wallmounts/Lighting/light_tube.rsi
+      state: broken
+    useDelay: 45
+    event: !type:MalfunctionLightsOffEvent
+
+# APC sabotage action
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionApcSabotage
+  name: action-malfunction-apc-sabotage
+  description: action-malfunction-apc-sabotage-desc
+  components:
+  - type: EntityTargetAction
+    icon: Interface/Actions/malfunction.png
+    useDelay: 20
+    range: 15
+    event: !type:MalfunctionApcSabotageEvent
+
+# Overcharge lights action
+- type: entity
+  parent: BaseAction
+  id: ActionMalfunctionOverchargeLights
+  name: action-malfunction-overcharge-lights
+  description: action-malfunction-overcharge-lights-desc
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Structures/Wallmounts/Lighting/light_tube.rsi
+      state: broken
+    useDelay: 60
+    event: !type:MalfunctionOverchargeLightsEvent

@@ -97,6 +97,12 @@
   defaultLinks: [ ArtifactAnalyzerReceiver ]
 
 - type: sourcePort
+  id: DnaModifierSender
+  name: signal-port-name-dna-modifier-sender
+  description: signal-port-description-dna-modifier-sender
+  defaultLinks: [ DnaModifierReceiver ]
+
+- type: sourcePort
   id: Timer
   name: signal-port-name-timer-trigger
   description: signal-port-description-timer-trigger

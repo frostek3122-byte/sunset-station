@@ -5,10 +5,9 @@
 // SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
-
+using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.NPC.HTN;
 using Content.Shared.Damage;
-using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Player;
@@ -52,6 +51,7 @@ public sealed class KillTrackingSystem : EntitySystem
     {
         if (args.NewMobState != component.KillState || args.OldMobState >= args.NewMobState)
             return;
+
 
         // impulse is the entity that did the finishing blow.
         var killImpulse = GetKillSource(args.Origin);
@@ -127,7 +127,6 @@ public sealed class KillTrackingSystem : EntitySystem
         return maxSource;
     }
 }
-
 /// <summary>
 /// Event broadcasted and raised by-ref on an entity with <see cref="KillTrackerComponent"/> when they are killed.
 /// </summary>

@@ -20,16 +20,22 @@
 
 - type: guideEntry # Default for forks and stuff. Should not be listed anywhere if the server is using a custom ruleset.
   id: DefaultRuleset
-  name: guide-entry-rules
+  name: Правила сервера
   priority: 60
-  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/MrpRuleset.xml" # CorvaxGoob-MRPRules
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRuleset.xml" # SunSet rules
   children:
-  - CoreRules
-  - RoleplayRules
-  - SiliconRules
-  - RoleTypes
-  - BanTypes
-  - BanDurations
+  - SunsetRule1
+  - SunsetRule2
+  - SunsetRule3
+  - SunsetRule4
+  - SunsetRule5
+  - SunsetRule6
+  - SunsetRule7
+  - SunsetRule8
+  - SunsetRule9
+  - SunsetRule10
+  - SunsetRule11
+  - SunsetRule12
 
 - type: guideEntry
   id: RoleTypes

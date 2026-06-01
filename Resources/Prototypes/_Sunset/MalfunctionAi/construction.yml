@@ -1,0 +1,17 @@
+# Construction recipe for Malfunction AI Core
+- type: construction
+  id: MalfunctionAiCore
+  graph: MalfunctionAiCore
+  startNode: start
+  targetNode: finished
+  category: construction-category-structures
+  name: malfunction AI core
+  description: An experimental AI core that can serve as a backup.
+  icon:
+    sprite: Mobs/Silicon/station_ai.rsi
+    state: ai_angel_dead
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

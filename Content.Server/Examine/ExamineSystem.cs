@@ -35,6 +35,7 @@ using Content.Shared.Verbs;
 using JetBrains.Annotations;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Server.Examine
 {
@@ -102,6 +103,9 @@ namespace Content.Server.Examine
             var text = GetExamineText(entity, player.AttachedEntity);
             RaiseNetworkEvent(new ExamineSystemMessages.ExamineInfoResponseMessage(
                 request.NetEntity, request.Id, text, verbs?.ToList()), channel);
+
+            // Sunset - Achievement trigger for examine
+            RaiseLocalEvent(new AchievementTriggerEvent("examine", playerEnt, entity));
         }
     }
 }

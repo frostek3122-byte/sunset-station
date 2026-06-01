@@ -50,6 +50,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared.Achievements;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -346,6 +347,9 @@ public sealed class HereticSystem : EntitySystem
             true,
             ascendSound,
             Color.Pink);
+
+        // Achievement trigger
+        RaiseLocalEvent(new AchievementTriggerEvent("heretic_ascension", ent));
     }
 
     #endregion

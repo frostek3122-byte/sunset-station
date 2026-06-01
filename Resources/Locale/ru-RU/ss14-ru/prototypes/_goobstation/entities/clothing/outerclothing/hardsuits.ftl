@@ -14,3 +14,5 @@ ent-ClothingOuterVoidsuitSecurity = пустотный скафандр служ
     .desc = Лёгкий пустотный костюм со встроенным нагрудным полем, обеспечивающий умеренную защиту при сохранении мобильности.
 ent-ClothingOuterHardsuitHeadOfSecurityExperimental = парадный пустотный костюм FI-52 "Почётный караул"
     .desc = Особый пустотный костюм, защищающий от опасных условий низкого давления. Имеет экспериментальную встроенную систему автоматического введения стимулятора.
+ent-ClothingOuterHardsuitExperimentalNanorep = NTX5-Mirrorduss
+    .desc = A crude, reinforced exosuit of dark composite plating, its surface etched with faint Bluespace circuitry that pulses with a dim, shifting glow.

@@ -16,3 +16,11 @@ alerts-modsuit-power-name = [color=yellow]Энергия модсьюта[/color
 alerts-modsuit-power-desc = Показывает текущий уровень энергии вашего модсьюта. Низкий уровень энергии может повлиять на функциональность скафандра.
 alerts-centered-name = В равновесии
 alerts-centered-desc = Вы чувствуете связь с вашими корнями. А именно с корнями, которые держат вас в центре плитки.
+alerts-minor-pain-name = Minor Pain
+alerts-minor-pain-desc = You feel a slight ache.
+alerts-moderate-pain-name = [color=yellow]Moderate Pain[/color]
+alerts-moderate-pain-desc = [color=yellow]The pain is noticeable and distracting.[/color]
+alerts-severe-pain-name = [color=red]Severe Pain[/color]
+alerts-severe-pain-desc = [color=red]The pain is intense and hard to ignore.[/color]
+alerts-excruciating-pain-name = [color=red]Excruciating Pain[/color]
+alerts-excruciating-pain-desc = [color=red]The pain is unbearable, making it hard to focus on anything else.[/color]

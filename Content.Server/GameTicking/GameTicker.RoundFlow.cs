@@ -86,6 +86,7 @@ using Content.Server.GameTicking.Events;
 using Content.Server.Ghost;
 using Content.Server.Maps;
 using Content.Server.Roles;
+using Content.Shared.Achievements;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
@@ -113,6 +114,7 @@ namespace Content.Server.GameTicking
         [Dependency] private readonly RoleSystem _role = default!;
         [Dependency] private readonly ITaskManager _taskManager = default!;
         [Dependency] private readonly AnnouncerSystem _announcer = default!;
+        [Dependency] private readonly ISharedAchievementsManager _achievements = default!;
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -660,7 +662,10 @@ namespace Content.Server.GameTicking
                     JobPrototypes = roles.Where(role => !role.Antagonist).Select(role => role.Prototype).ToArray(),
                     AntagPrototypes = roles.Where(role => role.Antagonist).Select(role => role.Prototype).ToArray(),
                     Observer = observer,
-                    Connected = connected
+                    Connected = connected,
+                    Achievements = userId != null
+                        ? _achievements.GetRoundAchievements(userId.Value).ToArray()
+                        : []
                 };
                 listOfPlayerInfo.Add(playerEndRoundInfo);
             }
@@ -817,6 +822,7 @@ namespace Content.Server.GameTicking
             _allPreviousGameRules.Clear();
 
             DisallowLateJoin = false;
+            _achievements.ClearRoundAchievements();
             _playerGameStatuses.Clear();
             foreach (var session in _playerManager.Sessions)
             {

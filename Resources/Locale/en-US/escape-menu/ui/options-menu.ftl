@@ -145,6 +145,10 @@ ui-options-hud-theme-ashen = Ashen
 ui-options-hud-layout-default = Default
 ui-options-hud-layout-separated = Separated
 ui-options-vp-stretch = Stretch viewport to fit game window
+ui-options-vp-remove-letterbox = Remove side black bars (fill the screen)
+ui-options-vp-remove-letterbox-tooltip = Stretches the viewport to the full window height and removes the black bars
+                                         on the sides that appear on widescreen (non-square) monitors. Effectively
+                                         enables viewport stretching and vertical fitting at the same time.
 ui-options-vp-scale = Fixed viewport scale:
 ui-options-vp-scale-value = x{ $scale }
 ui-options-vp-integer-scaling = Prefer integer scaling (might cause black bars/clipping)

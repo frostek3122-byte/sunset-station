@@ -1,32 +1,109 @@
-# Default rules
+# Sunset rules
 - type: guideEntry
-  id: CorvaxRuleset
+  id: SunSetRuleset
   name: Правила сервера
   priority: 0
   ruleEntry: true
-  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/MrpRuleset.xml"
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRuleset.xml"
   children:
-  - CorvaxRule0
-  - CorvaxRule1
-  - CorvaxRule2
-  - CorvaxRule3
-  - CorvaxRule31
-  - CorvaxRule32
-  - CorvaxRule33
-  - CorvaxRule34
-  - CorvaxRule35
-  - CorvaxRule36
-  - CorvaxRule37
-  - CorvaxRule38
-  - CorvaxRule39
-  - CorvaxRule4
-  - CorvaxRule6
-  - CorvaxRule7
-  - CorvaxRule8
-  - CorvaxRule9
-  - CorvaxRule10
-  - CorvaxPunishmentTypes
+  - SunsetRule1
+  - SunsetRule2
+  - SunsetRule3
+  - SunsetRule4
+  - SunsetRule5
+  - SunsetRule6
+  - SunsetRule7
+  - SunsetRule8
+  - SunsetRule9
+  - SunsetRule10
+  - SunsetRule11
+  - SunsetRule12
 
+- type: guideEntry
+  id: SunsetRule1
+  name: 01. Уважение
+  priority: 1
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule1.xml"
+
+- type: guideEntry
+  id: SunsetRule2
+  name: 02. Метагейминг
+  priority: 2
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule2.xml"
+
+- type: guideEntry
+  id: SunsetRule3
+  name: 03. Эскалация конфликтов
+  priority: 3
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule3.xml"
+
+- type: guideEntry
+  id: SunsetRule4
+  name: 04. Гриферство
+  priority: 4
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule4.xml"
+
+- type: guideEntry
+  id: SunsetRule5
+  name: 05. Читы и эксплойты
+  priority: 5
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule5.xml"
+
+- type: guideEntry
+  id: SunsetRule6
+  name: 06. ERP и NSFW
+  priority: 6
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule6.xml"
+
+- type: guideEntry
+  id: SunsetRule7
+  name: 07. Атмосфера игры
+  priority: 7
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule7.xml"
+
+- type: guideEntry
+  id: SunsetRule8
+  name: 08. Ответственность антагониста
+  priority: 8
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule8.xml"
+
+- type: guideEntry
+  id: SunsetRule9
+  name: 09. Игра за антагониста
+  priority: 9
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule9.xml"
+
+- type: guideEntry
+  id: SunsetRule10
+  name: 10. Валидхант
+  priority: 10
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule10.xml"
+
+- type: guideEntry
+  id: SunsetRule11
+  name: 11. Admin Help
+  priority: 11
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule11.xml"
+
+- type: guideEntry
+  id: SunsetRule12
+  name: 12. Администрация
+  priority: 12
+  ruleEntry: true
+  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/SunsetRule12.xml"
+
+# Legacy Corvax MRP rules (kept for reference, not linked into SunSetRuleset)
 - type: guideEntry
   id: CorvaxPunishmentTypes
   name: Игровые наказания

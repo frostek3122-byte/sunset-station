@@ -1,0 +1,32 @@
+- type: entity
+  parent: BaseGameRule
+  id: MalfunctionAiRule
+  components:
+  - type: GameRule
+    minPlayers: 0
+  - type: MalfunctionAiRule
+  - type: AntagObjectives
+    objectives:
+    - SubjugateBorgsObjective
+    - ControlStationObjective
+    - MalfunctionSurviveObjective
+  - type: AntagSelection
+    # Selected manually by an admin (mid-round), so allow late selection.
+    selectionTime: PostPlayerSpawn
+    definitions:
+    - prefRoles: [ MalfunctionAI ]
+      fallbackRoles: [ MalfunctionAI ]
+      min: 1
+      max: 1
+      playerRatio: 1
+      allowNonHumans: true
+      multiAntagSetting: All
+      whitelist:
+        components:
+        - StationAiHeld
+      mindRoles:
+      - MindRoleMalfunctionAi
+      briefing:
+        text: malfunction-ai-role-briefing
+        color: "#FF0000"
+        sound: /Audio/Ambience/Antag/traitor_start.ogg

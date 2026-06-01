@@ -106,6 +106,9 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Robust.Shared.Random;
+using Content.Shared.Achievements; // Sunset - Achievements
+using Content.Shared.Mind.Components; // Sunset - Achievements
+using Content.Shared.Buckle.Components; // Sunset - Achievements
 
 namespace Content.Shared.Body.Systems;
 
@@ -340,6 +343,22 @@ public partial class SharedBodySystem
         RaiseLocalEvent(partEnt, ref ev1);
 
         RemoveLeg(partEnt, bodyEnt);
+
+        // Sunset - Achievement trigger for headless horseman:
+        // a changeling riding Trevor that loses its head.
+        // Registered component names have the "Component" suffix stripped, and the changeling
+        // component lives in Goobstation.Shared (not referenceable here), so resolve it by name.
+        if (partEnt.Comp.PartType == BodyPartType.Head
+            && EntityManager.ComponentFactory.TryGetRegistration("ChangelingIdentity", out var changelingReg)
+            && HasComp(bodyEnt, changelingReg.Type)
+            && TryComp<BuckleComponent>(bodyEnt, out var buckle)
+            && buckle.Buckled
+            && buckle.BuckledTo is { } mount
+            && TryComp<MetaDataComponent>(mount, out var mountMeta)
+            && mountMeta.EntityPrototype?.ID == "MobTrevor")
+        {
+            RaiseLocalEvent(new Shared.Achievements.AchievementTriggerEvent("headless_changeling_trevor", bodyEnt, mount));
+        }
     }
 
     private void AddLeg(Entity<BodyPartComponent> legEnt, Entity<BodyComponent?> bodyEnt)
@@ -367,6 +386,9 @@ public partial class SharedBodySystem
         UpdateMovementSpeed(bodyEnt);
         Dirty(bodyEnt, bodyEnt.Comp);
         Standing.Down(bodyEnt);
+
+        // Sunset - Achievement trigger for losing a leg
+        RaiseLocalEvent(new AchievementTriggerEvent("lost_leg", bodyEnt, legEnt));
     }
 
     /// <summary>
@@ -667,7 +689,16 @@ public partial class SharedBodySystem
             Dirty(body, humanoid);
         }
 
-        return Containers.Insert(partId, container);
+        var result = Containers.Insert(partId, container);
+
+        // Sunset - Achievement trigger for attaching foreign limb
+        // Trigger when a limb is attached to a body (surgery scenario)
+        if (result && parentPart.Body is { } bodyEnt)
+        {
+            RaiseLocalEvent(new AchievementTriggerEvent("foreign_limb_attached", bodyEnt, partId));
+        }
+
+        return result;
     }
 
     #endregion

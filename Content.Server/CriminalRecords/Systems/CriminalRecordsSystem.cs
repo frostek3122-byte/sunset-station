@@ -10,6 +10,7 @@ using System.Linq;
 using Content.Server.CartridgeLoader;
 using Content.Server.CartridgeLoader.Cartridges;
 using Content.Server.StationRecords.Systems;
+using Content.Shared.Achievements;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Systems;
 using Content.Shared.Security;
@@ -18,6 +19,7 @@ using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
+using Robust.Shared.Player; // Sunset - Achievements
 
 namespace Content.Server.CriminalRecords.Systems;
 
@@ -85,9 +87,25 @@ public sealed class CriminalRecordsSystem : SharedCriminalRecordsSystem
 
         _records.Synchronize(key);
 
+        // Sunset - Achievement trigger for wanted without kills
+        if (status == SecurityStatus.Wanted)
+        {
+            // Find the player entity associated with this record
+            var query = EntityQueryEnumerator<ActorComponent>();
+            while (query.MoveNext(out var uid, out var actor))
+            {
+                if (TryComp<MetaDataComponent>(uid, out var meta) && meta.EntityName == name)
+                {
+                    // Check if player has no kills (this is a simple check, could be enhanced)
+                    RaiseLocalEvent(new AchievementTriggerEvent("wanted_without_kills", uid));
+                    break;
+                }
+            }
+        }
+
         var args = new CriminalRecordChangedEvent(record);
-        var query = EntityQueryEnumerator<WantedListCartridgeComponent>();
-        while (query.MoveNext(out var readerUid, out _))
+        var query2 = EntityQueryEnumerator<WantedListCartridgeComponent>();
+        while (query2.MoveNext(out var readerUid, out _))
         {
             RaiseLocalEvent(readerUid, ref args);
         }

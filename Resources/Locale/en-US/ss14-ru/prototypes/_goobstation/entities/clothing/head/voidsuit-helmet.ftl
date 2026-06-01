@@ -11,5 +11,5 @@ ent-ClothingHeadHelmetVoidsuitSecurity = security hardsuit helmet
     .desc = A well-built faceplate attached to the security hardsuit.
 ent-ClothingHeadHelmetHardsuitHeadOfSecurityExperimental = head of security's advanced hardsuit helmet
     .desc = Security hardsuit helmet with the latest top secret NT-HUD software. This one seems more durable than stand issue helmets.
-ent-ClothingHeadHelmetHardsuitNanorep = nanorep hardsuit helmet
-    .desc = { ent-ClothingHeadHardsuitWithLightBase.desc }
+ent-ClothingHeadHelmetHardsuitExperimentalNanorep = NTX5-Mirrorduss helmet
+    .desc = A dark green helmet with glowing cyan nodes, a mirrored visor, and a mounted side light.

@@ -9,7 +9,7 @@ rmc-ui-link-discord-account-text =
     Затем перейдите в канал #account-linking для привязки аккаунтов.
 rmc-ui-link-discord-account-copy = Копировать код
 rmc-ui-link-discord-account-copied = Скопировано!
-rmc-ui-link-discord-account-already-linked = [bold]Ваш аккаунт уже привязан![/bold]
+rmc-ui-link-discord-account-already-linked =  [bold]Ваш аккаунт уже привязан![/bold]
 rmc-ui-link-discord-account-open-channel = Открыть канал
 rmc-ui-patron-perks = Привилегии Патрона
 rmc-ui-lobby-message = Сообщение в лобби
@@ -26,9 +26,10 @@ rmc-ui-shoutout-info =
     Каждое имя выбирается случайным образом из всех Патронов этого уровня.
     Убедитесь, что выбранные имена в рамках ролевой игры и не нарушают правила.
     Если не уверены, спросите в AHelp! (F1)
+rmc-ui-save = Save
 rmc-ui-ghost-color = Цвет призрака
 rmc-ui-ghost-color-clear = Очистить
 rmc-ui-ghost-color-save = Сохранить
-rmc-ui-shoutout-nt = [bold]NanoTrasen финансируется: [color=green]{ $name }[/color]![/bold]
+rmc-ui-shoutout-nt =  [bold]NanoTrasen финансируется: [color=green]{ $name }[/color]![/bold]
 rmc-ui-discord = Discord
 rmc-ui-patreon = Patreon

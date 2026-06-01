@@ -32,3 +32,5 @@ ent-SchechiTranslatorImplant = имплант "переводчик Шшечи"
     .desc = Имплант, дающий возможность понимать и говорить на Шшечи.
 ent-NewKinPidginTranslatorImplant = имплант "переводчик Ка'ракк"
     .desc = Имплант, дающий возможность понимать и говорить на Ка'ракк.
+ent-GruntishTranslatorImplant = Gruntish translator implant
+    .desc = An implant giving the ability to understand and speak Gruntish.

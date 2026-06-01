@@ -7,7 +7,7 @@ map_rotation = true
 # peaceful_end = false
 
 [server]
-rules_file = "CorvaxLRPRuleset"
+rules_file = "SunSetRuleset"
 lobby_name = "️🛰️ CorvaxGoob — Мейн 🚀 [LRP] [TTS]"
 
 [game.panic_bunker]

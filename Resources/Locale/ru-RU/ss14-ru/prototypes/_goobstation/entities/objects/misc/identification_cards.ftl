@@ -28,3 +28,5 @@ ent-GmanIDCard = странная ID-карта
     .desc = Карта, с помощью которой изначально можно было получить доступ ко всему в этой вселенной.
 ent-HighCommandIDCard = ID-карта высшего командования
     .desc = Особенно роскошная карта Синдиката. Встроенный взломщик доступа позволяет открыть почти любую дверь.
+ent-RoboticistIDCard = roboticist ID card
+    .desc = { ent-IDCardStandard.desc }

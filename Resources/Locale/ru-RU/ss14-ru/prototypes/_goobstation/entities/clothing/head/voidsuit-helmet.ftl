@@ -11,5 +11,7 @@ ent-ClothingHeadHelmetVoidsuitSecurity = шлем боевого костюма 
     .desc = Крепкая лицевая панель, прикреплённая к боевому костюму охраны.
 ent-ClothingHeadHelmetHardsuitHeadOfSecurityExperimental = усовершенствованный шлем боевого костюма главы охраны
     .desc = Шлем боевого костюма охраны с новейшим топ-секретным NT-HUD софтом. Кажется, этот шлем прочнее стандартных.
+ent-ClothingHeadHelmetHardsuitExperimentalNanorep = NTX5-Mirrorduss helmet
+    .desc = A dark green helmet with glowing cyan nodes, a mirrored visor, and a mounted side light.
 ent-ClothingHeadHelmetHardsuitNanorep = шлем скафандра ПNT
     .desc = { ent-ClothingHeadHardsuitWithLightBase.desc }

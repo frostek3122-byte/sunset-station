@@ -241,6 +241,13 @@ public sealed class HypospraySystem : EntitySystem
         var afterinjectev = new AfterHyposprayInjectsEvent { User = user, Target = target }; //Goobedit
         RaiseLocalEvent(entity, ref afterinjectev);
 
+        // Sunset - Achievement trigger: inject anyone with any medipen (ClumsyRescuer).
+        if (TryComp<MetaDataComponent>(entity.Owner, out var injectorMeta)
+            && (injectorMeta.EntityPrototype?.ID?.Contains("Medipen") ?? false))
+        {
+            RaiseLocalEvent(new Achievements.AchievementTriggerEvent("emergency_medipen_noncrit", user, target, injectorMeta.EntityPrototype?.ID));
+        }
+
         // same LogType as syringes...
         _adminLogger.Add(LogType.ForceFeed, $"{ToPrettyString(user):user} injected {ToPrettyString(target):target} with a solution {SharedSolutionContainerSystem.ToPrettyString(removedSolution):removedSolution} using a {ToPrettyString(entity):using}");
 

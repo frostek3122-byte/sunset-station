@@ -93,6 +93,13 @@ selectable-set-syndicate-carp-name = Набор карпа
 selectable-set-syndicate-carp-description =
     Грр! Рррр! Грр... Грроу?! КОВАБУНГА!
     Включает: Спящего карпа, 10 дегидрированных карпов и ключ шифрования синдиката.
+selectable-set-syndicate-western-name = Western Bundle
+selectable-set-syndicate-western-description =
+    Light the western holo-cigar, tip the hat, and let the music play.
+    Contains: western holo-cigar, syndicate encryption key,
+    resonant jumpsuit, sunglasses, classic poncho,
+    cowboy hat and boots, two Python revolvers, six AP speedloaders,
+    and two advanced combat medipens.
 selectable-set-syndicate-sus-name = Набор предателя
 selectable-set-syndicate-sus-description =
     Предатель среди нас, и этот предатель — вы!

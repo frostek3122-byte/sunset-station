@@ -74,6 +74,12 @@ signal-port-description-med-scanner-sender = Medical scanner signal sender
 signal-port-name-med-scanner-receiver = Medical scanner
 signal-port-description-med-scanner-receiver = Medical scanner signal receiver
 
+signal-port-name-dna-modifier-sender = DNA modifier
+signal-port-description-dna-modifier-sender = DNA modifier signal sender
+
+signal-port-name-dna-modifier-receiver = DNA modifier
+signal-port-description-dna-modifier-receiver = DNA modifier signal receiver
+
 signal-port-name-hold-open = Hold
 signal-port-description-hold-open = Turns off automatic closing.
 

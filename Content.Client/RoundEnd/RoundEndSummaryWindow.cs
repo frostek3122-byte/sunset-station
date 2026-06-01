@@ -83,6 +83,7 @@ namespace Content.Client.RoundEnd
             var roundEndTabs = new TabContainer();
             roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
             roundEndTabs.AddChild(MakePlayerManifestTab(info));
+            roundEndTabs.AddChild(MakeAchievementsTab(info));
             roundEndTabs.AddChild(MakeStationReportTab()); //goob
 
             Contents.AddChild(roundEndTabs);
@@ -216,6 +217,55 @@ namespace Content.Client.RoundEnd
 
             return playerManifestTab;
         }
+
+        private BoxContainer MakeAchievementsTab(RoundEndMessageEvent.RoundEndPlayerInfo[] playersInfo)
+        {
+            var achievementsTab = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical,
+                Name = Loc.GetString("round-end-summary-window-achievements-tab-title")
+            };
+
+            var scroll = new ScrollContainer
+            {
+                VerticalExpand = true,
+                Margin = new Thickness(10),
+                HScrollEnabled = false,
+            };
+
+            var container = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical
+            };
+
+            var any = false;
+            foreach (var playerInfo in playersInfo.OrderBy(p => p.PlayerOOCName))
+            {
+                foreach (var achievement in playerInfo.Achievements)
+                {
+                    any = true;
+                    var label = new RichTextLabel();
+                    label.SetMarkup(Loc.GetString(
+                        "round-end-summary-window-achievement-entry",
+                        ("ckey", achievement.Ckey),
+                        ("achievement", achievement.Achievement),
+                        ("details", achievement.Details)));
+                    container.AddChild(label);
+                }
+            }
+
+            if (!any)
+            {
+                var label = new RichTextLabel();
+                label.SetMarkup(Loc.GetString("round-end-summary-window-achievements-none"));
+                container.AddChild(label);
+            }
+
+            scroll.AddChild(container);
+            achievementsTab.AddChild(scroll);
+            return achievementsTab;
+        }
+
         private BoxContainer MakeStationReportTab() //Goob edit start
         {
             //gets the stationreport varibible and sets the station report tab text to it if the map doesn't have a tablet will say No station report submitted

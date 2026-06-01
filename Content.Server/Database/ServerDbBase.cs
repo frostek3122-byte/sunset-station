@@ -213,6 +213,28 @@ namespace Content.Server.Database
 
         public async Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot)
         {
+            const int maxAttempts = 3;
+
+            for (var attempt = 1; attempt <= maxAttempts; attempt++)
+            {
+                try
+                {
+                    await SaveCharacterSlotOnceAsync(userId, profile, slot);
+                    return;
+                }
+                catch (DbUpdateConcurrencyException) when (attempt < maxAttempts)
+                {
+                }
+                catch (DbUpdateConcurrencyException ex)
+                {
+                    _opsLog.Error($"Failed to save character slot {slot} for {userId} after {maxAttempts} attempts: {ex}");
+                    return;
+                }
+            }
+        }
+
+        private async Task SaveCharacterSlotOnceAsync(NetUserId userId, ICharacterProfile? profile, int slot)
+        {
             await using var db = await GetDb();
 
             if (profile is null)

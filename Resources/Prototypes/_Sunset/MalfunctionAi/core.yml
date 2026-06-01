@@ -1,0 +1,27 @@
+# Malfunction AI Core entity
+- type: entity
+  parent: BaseStructureComputer
+  id: MalfunctionAiCore
+  name: malfunction AI core
+  description: An experimental AI core with unstable architecture. Can be used as a backup point for a Malfunction AI.
+  components:
+  - type: Sprite
+    sprite: Mobs/Silicon/station_ai.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: base
+    - map: ["computerLayerKeyboard"]
+      state: ai_heartline
+    - map: ["computerLayerScreen"]
+      state: ai_angel_dead
+  - type: MalfunctionCore
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: ApcPowerReceiver
+    powerLoad: 500

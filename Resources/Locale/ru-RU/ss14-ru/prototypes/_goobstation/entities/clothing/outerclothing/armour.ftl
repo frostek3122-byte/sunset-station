@@ -32,3 +32,5 @@ ent-MonkRobes = монашеские робы
     .desc = Робы давно забытых традиций.
 ent-ClothingOuterArmorQueenCarapace = панцирь королевы
     .desc = Череп древней Ксено королевы, перекован в внушительный нагрудник, превращая её прежнюю угрозу в непробиваемую защиту.
+ent-ClothingOuterPonchoClassicRobust = authentic cowboys poncho
+    .desc = A poncho made for real cowboy's.

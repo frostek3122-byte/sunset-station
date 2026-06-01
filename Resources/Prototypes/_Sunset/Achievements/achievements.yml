@@ -1,0 +1,262 @@
+- type: achievement
+  id: PGSher
+  name: achievement-pgsher-name
+  description: achievement-pgsher-desc
+  target: 10
+  triggers: [death]
+  reward: ClothingBeltMilitaryWebbing
+  rewardName: achievement-reward-military-webbing
+
+- type: achievement
+  id: God
+  name: achievement-god-name
+  description: achievement-god-desc
+  target: 12
+  roundProgress: true
+  triggers: [revive]
+
+- type: achievement
+  id: UnfunnyClown
+  name: achievement-unfunny-clown-name
+  description: achievement-unfunny-clown-desc
+  target: 228
+  triggers: [slip]
+  reward: SoapOmega
+  rewardName: achievement-reward-omega-soap
+
+- type: achievement
+  id: BestSecurityOfficer
+  name: achievement-best-security-officer-name
+  description: achievement-best-security-officer-desc
+  target: 100
+  roundProgress: true
+  triggers: [slip]
+  jobWhitelist: [SecurityOfficer]
+
+- type: achievement
+  id: Survivor
+  name: achievement-survivor-name
+  description: achievement-survivor-desc
+  triggers: [survive_round]
+  reward: BookRandom
+  rewardName: achievement-reward-survival-book
+
+- type: achievement
+  id: RockBottom
+  name: achievement-rock-bottom-name
+  description: achievement-rock-bottom-desc
+  triggers: [critical_round_end]
+  reward: HandheldHealthAnalyzer
+  rewardName: achievement-reward-health-analyzer
+
+- type: achievement
+  id: CarpoLover
+  name: achievement-carpo-lover-name
+  description: achievement-carpo-lover-desc
+  triggers: [kill]
+  targetPrototype: MobSpiderShiva
+  reward: ClothingOuterSuitCarp
+  rewardName: achievement-reward-carp-suit
+
+- type: achievement
+  id: Hater
+  name: achievement-hater-name
+  description: achievement-hater-desc
+  triggers: [kill]
+  targetName: Эребус Эпиолос
+  reward: ClothingNeckClownmedal
+  rewardName: achievement-reward-clown-medal
+
+- type: achievement
+  id: Glutton
+  name: achievement-glutton-name
+  description: achievement-glutton-desc
+  target: 10
+  roundProgress: true
+  triggers: [eat_organ]
+
+- type: achievement
+  id: FullDragon
+  name: achievement-full-dragon-name
+  description: achievement-full-dragon-desc
+  target: 20
+  roundProgress: true
+  triggers: [dragon_devour]
+
+- type: achievement
+  id: Trap
+  name: achievement-trap-name
+  description: achievement-trap-desc
+  triggers: [dragon_devour_changeling]
+  reward: ToyFigurineSpaceDragon
+  rewardName: achievement-reward-dragon-figurine
+
+- type: achievement
+  id: BadLunch
+  name: achievement-bad-lunch-name
+  description: achievement-bad-lunch-desc
+  triggers: [changeling_devoured_by_dragon]
+
+- type: achievement
+  id: Puppeteer
+  name: achievement-puppeteer-name
+  description: achievement-puppeteer-desc
+  triggers: [kill]
+  targetPrototype: LavalandBossHierophant
+
+- type: achievement
+  id: Miscalculated
+  name: achievement-miscalculated-name
+  description: achievement-miscalculated-desc
+  triggers: [artifact_singularity]
+  jobWhitelist: [Scientist]
+
+- type: achievement
+  id: Enlightened
+  name: achievement-enlightened-name
+  description: achievement-enlightened-desc
+  triggers: [bible_banish_devil]
+  jobWhitelist: [Chaplain]
+
+- type: achievement
+  id: Damn
+  name: achievement-damn-name
+  description: achievement-damn-desc
+  triggers: [devil_contract]
+
+- type: achievement
+  id: BureaucraticMonster
+  name: achievement-bureaucratic-monster-name
+  description: achievement-bureaucratic-monster-desc
+  target: 50
+  triggers: [document_signed]
+
+- type: achievement
+  id: WelcomeToTheStation
+  name: achievement-welcome-to-the-station-name
+  description: achievement-welcome-to-the-station-desc
+  triggers: [first_join]
+
+- type: achievement
+  id: CargoPower
+  name: achievement-cargo-power-name
+  description: achievement-cargo-power-desc
+  target: 50000
+  roundProgress: true
+  triggers: [cargo_order_credits]
+
+- type: achievement
+  id: HotStuff
+  name: achievement-hot-stuff-name
+  description: achievement-hot-stuff-desc
+  triggers: [severe_fire]
+  jobWhitelist: [AtmosphericTechnician]
+
+- type: achievement
+  id: Curious
+  name: achievement-curious-name
+  description: achievement-curious-desc
+  target: 100
+  roundProgress: true
+  triggers: [examine]
+
+- type: achievement
+  id: WhatStation
+  name: achievement-what-station-name
+  description: achievement-what-station-desc
+  target: 15
+  roundProgress: true
+  triggers: [space_without_suit_second]
+
+- type: achievement
+  id: WhereIsMyLeg
+  name: achievement-where-is-my-leg-name
+  description: achievement-where-is-my-leg-desc
+  triggers: [lost_leg]
+  reward: Cane
+  rewardName: achievement-reward-cane
+
+- type: achievement
+  id: RealHero
+  name: achievement-real-hero-name
+  description: achievement-real-hero-desc
+  target: 100
+  triggers: [puddle_cleaned]
+
+- type: achievement
+  id: DangerousFurniture
+  name: achievement-dangerous-furniture-name
+  description: achievement-dangerous-furniture-desc
+  triggers: [folding_chair_kill]
+
+- type: achievement
+  id: HeadlessHorseman
+  name: achievement-headless-horseman-name
+  description: achievement-headless-horseman-desc
+  triggers: [headless_changeling_trevor]
+
+- type: achievement
+  id: HereticAscension
+  name: achievement-heretic-ascension-name
+  description: achievement-heretic-ascension-desc
+  triggers: [heretic_ascension]
+
+- type: achievement
+  id: CircusCaptain
+  name: achievement-circus-captain-name
+  description: achievement-circus-captain-desc
+  triggers: [steal_captain_hat]
+  jobWhitelist: [Clown]
+
+- type: achievement
+  id: MainStationThreat
+  name: achievement-main-station-threat-name
+  description: achievement-main-station-threat-desc
+  triggers: [wanted_without_kills]
+  reward: BookSpaceLaw
+  rewardName: achievement-reward-corporate-law
+
+- type: achievement
+  id: Oops
+  name: achievement-oops-name
+  description: achievement-oops-desc
+  triggers: [self_cuffed]
+  jobWhitelist: [SecurityOfficer]
+
+- type: achievement
+  id: DoctorFrankenstein
+  name: achievement-doctor-frankenstein-name
+  description: achievement-doctor-frankenstein-desc
+  triggers: [foreign_limb_attached]
+
+- type: achievement
+  id: ExperimentalMedicine
+  name: achievement-experimental-medicine-name
+  description: achievement-experimental-medicine-desc
+  triggers: [strange_pill_fed]
+
+- type: achievement
+  id: ResistanceIsFutile
+  name: achievement-resistance-is-futile-name
+  description: achievement-resistance-is-futile-desc
+  triggers: [dead_player_cuffed]
+
+- type: achievement
+  id: ClumsyRescuer
+  name: achievement-clumsy-rescuer-name
+  description: achievement-clumsy-rescuer-desc
+  target: 5
+  roundProgress: true
+  triggers: [emergency_medipen_noncrit]
+
+- type: achievement
+  id: Revenge
+  name: achievement-revenge-name
+  description: achievement-revenge-desc
+  triggers: [hamlet_kill]
+
+- type: achievement
+  id: Professional
+  name: achievement-professional-name
+  description: achievement-professional-desc
+  triggers: [antag_objectives_complete]

@@ -53,6 +53,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 using Content.Shared.Administration.Logs;
 using Content.Goobstation.Shared.ManifestListings;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Server.Objectives;
 
@@ -287,6 +288,12 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
 
             var successRate = totalObjectives > 0 ? (float)completedObjectives / totalObjectives : 0f;
             agentSummaries.Add((agentSummary.ToString(), successRate, completedObjectives));
+
+            // Sunset - Achievement trigger for completing all antag objectives
+            if (totalObjectives > 0 && completedObjectives == totalObjectives && mind.OwnedEntity != null)
+            {
+                RaiseLocalEvent(new AchievementTriggerEvent("antag_objectives_complete", mind.OwnedEntity.Value));
+            }
         }
 
         var sortedAgents = agentSummaries.OrderByDescending(x => x.successRate)

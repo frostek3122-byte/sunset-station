@@ -13,6 +13,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Serialization;
+using Content.Shared.Achievements; // Sunset - Achievements
 
 namespace Content.Shared.Devour;
 
@@ -130,6 +131,19 @@ public sealed class DevourSystem : EntitySystem
 
             // Goobstation end
 
+            // Sunset - Achievement triggers for dragon devour
+            // Note: We trigger these events and let the server-side AchievementSystem filter by actual dragon/changeling status
+            var targetEntity = args.Args.Target.Value;
+
+            if (HasComp<MobStateComponent>(targetEntity))
+            {
+                // Trigger devour events - server will check if devourer is actually a dragon
+                RaiseLocalEvent(new AchievementTriggerEvent("dragon_devour", ent.Owner, targetEntity));
+
+                // Trigger changeling devour events - server will check if target is changeling and devourer is dragon
+                RaiseLocalEvent(new AchievementTriggerEvent("dragon_devour_changeling", ent.Owner, targetEntity));
+                RaiseLocalEvent(new AchievementTriggerEvent("changeling_devoured_by_dragon", targetEntity, ent.Owner));
+            }
         }
         //TODO: Figure out a better way of removing structures via devour that still entails standing still and waiting for a DoAfter. Somehow.
         //If it's not alive, it must be a structure.

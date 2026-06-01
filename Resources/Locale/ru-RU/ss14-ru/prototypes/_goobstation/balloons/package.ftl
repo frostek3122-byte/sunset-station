@@ -1,6 +1,14 @@
+ent-BalloonPackageBasic = balloon package
+    .desc = A package containing one random balloon.
+ent-BalloonPackagePremium = premium balloon package
+    .desc = A package containing one random balloon.
 ent-BalloonPackage = пакет шариков
     .desc = Пакет, содержащий один случайный шарик.
+ent-PremiumBoxBalloonPackage = premium balloon package box
+    .desc = A box full of soon to be balloons.
 ent-BoxBalloonPackage = коробка с пакетом шариков
     .desc = Коробка, полная будущих шариков.
+ent-PremiumCrateBalloonPackage = premium balloon warrior's package
+    .desc = Contains the most elite balloons and some additional popping equipment. WARNING! SEVERAL MOAB CLASS BALLOONS INCOMING!
 ent-CrateBalloonPackage = пакет для лопателя шариков
     .desc = Ящик, содержащий 2 полных коробки шариков и дополнительное оборудование для лопания.

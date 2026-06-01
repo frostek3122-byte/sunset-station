@@ -41,3 +41,5 @@ ent-NewKinPidginTranslator = переводчик (Ка'ракк)
     .desc = Переводит речь, представляющую из себя исковерканный язык Воксов. Кажется, будто он... живой. По крайней мере, он работает от батареек!
 ent-SchechiTranslator = переводчик (Шшечи)
     .desc = Переводит речь между Шшечи и Межгалактический. В основном используется Резоми.
+ent-GruntishTranslator = Gruntish translator
+    .desc = Interprets the mess known as Gruntish and translates it to Galactic Common. Primarily spoken by Onis and Yowie.

@@ -13,6 +13,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Systems.Actions;
+using Content.Client.UserInterface.Systems.Achievements;
 using Content.Client.UserInterface.Systems.Admin;
 using Content.Client.UserInterface.Systems.Bwoink;
 using Content.Client.UserInterface.Systems.Character;
@@ -33,6 +34,7 @@ public sealed class GameTopMenuBarUIController : UIController
     [Dependency] private readonly EscapeUIController _escape = default!;
     [Dependency] private readonly AdminUIController _admin = default!;
     [Dependency] private readonly CharacterUIController _character = default!;
+    [Dependency] private readonly AchievementsUIController _achievements = default!;
     [Dependency] private readonly CraftingUIController _crafting = default!;
     [Dependency] private readonly AHelpUIController _ahelp = default!;
     [Dependency] private readonly ActionUIController _action = default!;
@@ -58,6 +60,7 @@ public sealed class GameTopMenuBarUIController : UIController
         _guidebook.UnloadButton();
         _admin.UnloadButton();
         _character.UnloadButton();
+        _achievements.UnloadButton();
         _crafting.UnloadButton();
         _ahelp.UnloadButton();
         _action.UnloadButton();
@@ -72,6 +75,7 @@ public sealed class GameTopMenuBarUIController : UIController
         _guidebook.LoadButton();
         _admin.LoadButton();
         _character.LoadButton();
+        _achievements.LoadButton();
         _crafting.LoadButton();
         _ahelp.LoadButton();
         _action.LoadButton();

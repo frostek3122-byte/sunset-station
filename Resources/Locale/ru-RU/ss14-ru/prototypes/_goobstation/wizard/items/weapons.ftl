@@ -13,5 +13,7 @@ ent-StaffTape = посох из скотча
     .desc = Рулон скотча, прикреплённый к палке.
 ent-HighFrequencyBlade = клинок высокой частоты
     .desc = Меч, усиленный мощным переменным током и резонирующий на чрезвычайно высоких частотах вибрации. Это колебание ослабляет молекулярные связи всего, что он режет, тем самым увеличивая его режущую способность.
+ent-EchoKatana = echo katana
+    .desc = Vibrations are constantly flowing through this sword, like they desperately try to find a way out.
 ent-Spellblade = клинок заклинаний
     .desc = Зачарованный клинок с рядом рун вдоль лезвия.
