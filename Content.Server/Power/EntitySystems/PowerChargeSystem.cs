@@ -59,6 +59,25 @@ public sealed class PowerChargeSystem : EntitySystem
         SetSwitchedOn(uid, component, args.On, user: args.Actor);
     }
 
+    /// <summary>
+    /// НОВОЕ (для саботажа Spy). Публичная обёртка над <see cref="SetSwitchedOn"/>:
+    /// программно включить/выключить зарядную машину (например, генератор гравитации).
+    /// </summary>
+    public void SetSwitchedOn(EntityUid uid, PowerChargeComponent component, bool on)
+    {
+        SetSwitchedOn(uid, component, on, user: null);
+    }
+
+    /// <summary>
+    /// НОВОЕ (для саботажа Spy). Программно задать текущий заряд машины (0..MaxCharge).
+    /// Используется, чтобы мгновенно «обесточить» генератор при саботаже.
+    /// </summary>
+    public void SetCharge(PowerChargeComponent component, float charge)
+    {
+        component.Charge = Math.Clamp(charge, 0f, component.MaxCharge);
+        component.NeedUIUpdate = true;
+    }
+
     private void OnUIOpenAttempt(EntityUid uid, PowerChargeComponent component, ActivatableUIOpenAttemptEvent args)
     {
         if (!component.Intact)

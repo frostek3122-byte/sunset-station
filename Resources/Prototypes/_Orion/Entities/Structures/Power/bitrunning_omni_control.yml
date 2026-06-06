@@ -1,0 +1,43 @@
+# Utility/decorative map entities required by the bitrunning domain maps.
+
+# Auto-recharging APC (upstream debug entity, absent from this build) — parent of OmniControlUnit.
+- type: entity
+  parent: BaseAPC
+  id: DebugAPCRecharging
+  suffix: DEBUG, AutoRecharge
+  components:
+  - type: BatterySelfRecharger
+    autoRechargeRate: 50000
+    autoRecharge: True
+  - type: Tag
+    tags:
+    - Debug
+
+# Compact all-in-one power + local gravity core (Orion). Gravity via the ported GravitySource subsystem.
+- type: entity
+  parent: DebugAPCRecharging
+  id: OmniControlUnit
+  name: omni-control unit
+  description: A compact all-in-one utility core that provides power and local gravity.
+  suffix: Power-Gravity
+  components:
+  - type: Battery
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 50000
+  - type: PowerNetworkBattery
+    maxSupply: 1.0e9
+    maxChargeRate: 1.0e9
+    supplyRampTolerance: 1.0e9
+    supplyRampRate: 1.0e9
+  - type: GravitySource
+
+- type: entity
+  parent: OmniControlUnit
+  id: OmniControlUnitUnlocked
+  name: omni-control unit
+  description: A compact all-in-one utility core that provides power and local gravity.
+  suffix: Power-Gravity, Unlocked
+  components:
+  - type: AccessReader
+    access: [ ]

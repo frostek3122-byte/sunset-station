@@ -20,6 +20,12 @@
   displayName: store-currency-display-stolen-essence
   canWithdraw: false
 
+# _Sunset: новая валюта антагониста Spy (награда за контракты).
+- type: currency
+  id: SpyCredit
+  displayName: store-currency-display-spy-credit
+  canWithdraw: false
+
 - type: currency
   id: SiliconMemory
   displayName: store-currency-display-silicon-memory

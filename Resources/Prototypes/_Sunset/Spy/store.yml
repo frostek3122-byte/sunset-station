@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ: магазин Spy Uplink. ПЕРЕИСПОЛЬЗУЕМ стандартный Store: добавляем только
+# свои категории, пресет и новую валюту SpyCredit. UI — штатный StoreBoundUserInterface.
+
+# --- Категории магазина Spy ---
+# SpyContracts работает как «доска контрактов»: листинги в ней «покупаются» за 0 кредитов
+# и принимают контракт. Остальные — награды за выполненные контракты.
+- type: storeCategory
+  id: SpyContracts
+  name: store-category-spy-contracts
+  priority: -1
+
+- type: storeCategory
+  id: SpyGear
+  name: store-category-spy-gear
+  priority: 0
+
+- type: storeCategory
+  id: SpyWeapons
+  name: store-category-spy-weapons
+  priority: 1
+
+- type: storeCategory
+  id: SpyEspionage
+  name: store-category-spy-espionage
+  priority: 2
+
+- type: storeCategory
+  id: SpyMedical
+  name: store-category-spy-medical
+  priority: 3
+
+# --- Пресет магазина Spy Uplink ---
+- type: entity
+  id: StorePresetSpy
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-spy
+    categories:
+    - SpyContracts
+    - SpyGear
+    - SpyWeapons
+    - SpyEspionage
+    - SpyMedical
+    currencyWhitelist:
+    - SpyCredit
+    balance:
+      SpyCredit: 0

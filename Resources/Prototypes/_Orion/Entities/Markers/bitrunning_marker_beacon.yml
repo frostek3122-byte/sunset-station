@@ -1,0 +1,22 @@
+# Anchored light beacon used to illuminate bitrunning domains.
+# Simplified from the Lavaland marker beacon: a plain always-on anchored point light
+# (the color-picker / toggle salvage beacon subsystem is not ported).
+- type: entity
+  parent: BaseStructure
+  id: MarkerBeaconActiveAnchored
+  name: marker beacon
+  suffix: Anchored, Active
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    canCollide: false
+    bodyType: Static
+  - type: PointLight
+    enabled: true
+    radius: 4
+    energy: 2
+    color: white
+    netsync: false

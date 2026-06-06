@@ -1,0 +1,7 @@
+# Bitrunning hierophant boss variant. Re-parented to this build's hierophant boss mob.
+- type: entity
+  parent: LavalandBossHierophant
+  id: MobHierophantBitrunning
+  suffix: Bitrunning
+  components:
+  - type: BitrunningDomainEnemyObjective

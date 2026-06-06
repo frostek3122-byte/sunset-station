@@ -207,6 +207,10 @@ loadout-group-medical-doctor-outerclothing = Medical Doctor outer clothing
 loadout-group-medical-doctor-backpack = Medical Doctor backpack
 loadout-group-medical-doctor-shoes = Medical Doctor shoes
 loadout-group-medical-doctor-id = Medical Doctor ID
+loadout-group-geneticist-head = Geneticist head
+loadout-group-geneticist-jumpsuit = Geneticist jumpsuit
+loadout-group-geneticist-backpack = Geneticist backpack
+loadout-group-geneticist-outerclothing = Geneticist outer clothing
 
 loadout-group-medical-intern-jumpsuit = Medical intern jumpsuit
 

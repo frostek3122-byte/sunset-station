@@ -177,6 +177,7 @@
     stealGroup: IDCard
   - type: MiningPoints # DeltaV
   - type: NanoChatCard # DeltaV
+  - type: BitrunningPoints # Orion - stores bitrunning reward points so any ID holder can earn/spend them at bitrunning vendors
   # Goobstation edit start
   - type: EmitSoundOnPickup
     sound:

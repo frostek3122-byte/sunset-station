@@ -297,6 +297,10 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
+        // Don't process unequip if the wearer or toggleable is being deleted (e.g. map deletion)
+        if (TerminatingOrDeleted(args.Equipee) || TerminatingOrDeleted(toggleable.Owner))
+            return;
+
         _clothing.SetEquippedPrefix(toggleable, null);
 
         // Check if container exists and we have linked clothings
@@ -447,6 +451,10 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (toggleableComp.LifeStage > ComponentLifeStage.Running)
             return;
 
+        // Don't process unequip if the wearer or toggleable is being deleted
+        if (TerminatingOrDeleted(args.Equipee) || TerminatingOrDeleted(comp.AttachedUid))
+            return;
+
         // As unequipped gets called in the middle of container removal, we cannot call a container-insert without causing issues.
         // So we delay it and process it during a system update:
         if (!toggleableComp.ClothingUids.ContainsKey(attached.Owner))
@@ -469,7 +477,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
         // Handle re-equipping contained items
         UnequipClothing(args.Equipee, (comp.AttachedUid, toggleableComp), attached.Owner, slot);
 
-        if (toggleableComp.Container != null)
+        if (toggleableComp.Container != null
+            && !TerminatingOrDeleted(comp.AttachedUid)
+            && !TerminatingOrDeleted(attached.Owner))
             _containerSystem.Insert(attached.Owner, toggleableComp.Container);
     }
 
@@ -606,6 +616,11 @@ public sealed class ToggleableClothingSystem : EntitySystem
     private void UnequipClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid clothing, string slot)
     {
         var parent = Transform(toggleable.Owner).ParentUid;
+
+        // Don't try to (un)equip onto a wearer that is being deleted
+        if (TerminatingOrDeleted(parent))
+            return;
+
         var clothingQuery = GetEntityQuery<ClothingComponent>();
         if (_inventorySystem.TryUnequip(parent, slot, force: true))
         {

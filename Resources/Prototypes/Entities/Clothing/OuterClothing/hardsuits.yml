@@ -935,6 +935,9 @@
     knockdownTimeDelta: -3
   - type: StaticPrice
     price: 5000
+  # Sunset: дремлющий биокод. Владелец может привязать скафандр к себе вербом ПКМ; после этого
+  # чужак, надевший скафандр, не сможет его снять — пойдёт отсчёт и скафандр взорвётся.
+  - type: Biocode
 
 # Syndicate Medic Hardsuit
 - type: entity
@@ -1012,6 +1015,7 @@
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
       head: ClothingHeadHelmetHardsuitSyndieElite
+  - type: Biocode # Sunset: дремлющий биокод (см. ClothingOuterHardsuitSyndie)
 
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseSyndicateContraband]
@@ -1060,6 +1064,7 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  - type: Biocode # Sunset: дремлющий биокод (см. ClothingOuterHardsuitSyndie)
 
 #Cybersun Juggernaut Hardsuit
 - type: entity

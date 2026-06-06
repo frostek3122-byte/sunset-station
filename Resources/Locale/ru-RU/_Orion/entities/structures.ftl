@@ -1,0 +1,11 @@
+ent-OmniControlUnit = омни-контроллер
+    .desc = Компактный универсальный модуль «всё в одном», обеспечивающий питание и локальную гравитацию.
+ent-OmniControlUnitUnlocked = { ent-OmniControlUnit }
+    .desc = { ent-OmniControlUnit.desc }
+ent-WallBinaryIndestructible = разрыв в ткани реальности
+ent-DoubleBed = двуспальная кровать
+    .desc = Большая кровать на двоих.
+ent-DoubleBedsheetBlack = чёрная двуспальная простыня
+ent-DoubleBedsheetIan = двуспальная простыня Иана
+ent-CrateBitrunSecure = ящик битраннинга
+ent-CrateBitrunSecureReward = ящик кэша

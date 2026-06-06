@@ -1,0 +1,6 @@
+# Explorer-suit storage closet for bitrunning domains.
+# Simplified from Orion: a plain (empty) suit-storage unit; the Lavaland salvage fill table is not ported.
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageExplorerSuit
+  suffix: Explorer suit

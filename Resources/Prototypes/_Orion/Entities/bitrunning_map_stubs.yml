@@ -1,0 +1,209 @@
+# Minimal stubs for Orion decorative items placed on bitrunning domain maps.
+# These entities are NOT functional — they only exist to let the map YAML deserialize without errors.
+# Categories: HideSpawnMenu prevents them from appearing in the spawn menu.
+
+# --- Weapons & ammo (BaseItem) ---
+- type: entity
+  parent: BaseItem
+  id: WeaponPistolG22
+  name: G22 pistol
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponRifleDragunov
+  name: Dragunov rifle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponRifleM16A4
+  name: M16A4 rifle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponRifleM41
+  name: M41 rifle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponEarthGovLaserMG
+  name: EarthGov laser MG
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponEarthGovLaserPistol
+  name: EarthGov laser pistol
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: WeaponEarthGovLaserRifle
+  name: EarthGov laser rifle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: UEGShield
+  name: UEG shield
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: MagazineRifle762Sniper
+  name: 7.62 sniper magazine
+  categories: [ HideSpawnMenu ]
+
+# --- Cases & crates ---
+- type: entity
+  parent: BaseItem
+  id: CaseSecurityDragunov
+  name: Dragunov case
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: CaseSecurityMini
+  name: security mini case
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: CrateGolden
+  name: golden crate
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: CrateWooden
+  name: wooden crate
+  categories: [ HideSpawnMenu ]
+
+# --- Clothing ---
+- type: entity
+  parent: BaseItem
+  id: ClothingNeckCloakSyndicateOfficer
+  name: syndicate officer cloak
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: ClothingNeckNanoTrasenRed
+  name: NanoTrasen red neck item
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: ClothingOuterCoatCaptainWhite
+  name: white captain coat
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: ClothingOuterSuitPickle
+  name: pickle suit
+  categories: [ HideSpawnMenu ]
+
+# --- Chemicals / medical ---
+- type: entity
+  parent: BaseItem
+  id: ChemistryBottleDexalin
+  name: dexalin bottle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: ChemistryBottleHaloperidol
+  name: haloperidol bottle
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: GoldSlimeExtract
+  name: gold slime extract
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: SurgerykitFilled
+  name: surgery kit
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: ResearchDataDisk
+  name: research data disk
+  categories: [ HideSpawnMenu ]
+
+# --- Decor / furniture / lights ---
+- type: entity
+  parent: BaseStructureDynamic
+  id: DoubleBedsheetClown
+  name: clown double bedsheet
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: InvisibleLightWarm
+  name: warm invisible light
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: StatueBustDecoration
+  name: bust statue
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: LavalandHierophantMarker
+  name: hierophant marker
+  categories: [ HideSpawnMenu ]
+
+# --- Machines ---
+- type: entity
+  parent: BaseStructureDynamic
+  id: SmartFridgeMedical
+  name: medical smart fridge
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: DocumentPrinter
+  name: document printer
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: StationRadioServer
+  name: station radio server
+  categories: [ HideSpawnMenu ]
+
+# --- Spawners ---
+- type: entity
+  parent: MarkerBase
+  id: SpawnLandMineExplosiveRandom
+  name: explosive landmine spawner
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAbductorAgentPistol
+  name: abductor agent pistol spawner
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAbductorAgentWonderprod
+  name: abductor agent wonderprod spawner
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointSkeletonPirate
+  name: skeleton pirate spawner
+  suffix: Spawner, Ghost Role
+  categories: [ HideSpawnMenu ]

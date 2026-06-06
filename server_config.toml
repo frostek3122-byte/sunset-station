@@ -1,0 +1,55 @@
+# Рабочий конфиг сервера Sunset.
+# Запускать сервер с этим файлом: Robust.Server --config-file server_config.toml
+# НЕ кладите его в bin/ — там он перезаписывается при каждой сборке.
+
+[log]
+path = "logs"
+format = "log_%(date)s-%(time)s.txt"
+level = 1
+enabled = false
+
+[net]
+tickrate = 30
+port = 1212
+bindto = "::,0.0.0.0"
+max_connections = 256
+
+[status]
+enabled = true
+
+[game]
+hostname = "🌅 Sunset — Эос 🌇✨ [TTS][MRP]"
+desc = "🌅 Добро пожаловать на Sunset — русскоязычный сервер Space Station 14.\nНа сервере действуют средние требования к RP, а игроков ждёт множество уникальных механик и возможностей.\n✨ Достижения • 🧬 Генетика • 🤖 Малфункционирующий ИИ\n🔊 Поддерживается TTS (Text-To-Speech)."
+maxplayers = 150
+soft_max_players = 70
+map_rotation = true
+
+[server]
+lobby_name = "🌅 Sunset — Эос 🌇✨"
+
+[game.panic_bunker]
+enabled = true
+show_reason = true
+min_account_age = 0
+min_overall_minutes = 0
+deny_vpn = true
+enable_without_admins = true
+disable_with_admins = true
+
+[rules]
+time = 60.0
+
+[console]
+# Игроки с этой машины (loopback) автоматически получают полные права админа.
+loginlocal = true
+
+[hub]
+advertise = true
+tags = "lang:ru,rp:med,region:eu_e,tts"
+# Заполни, если есть домен / реверс-прокси (формат ss14:// или ss14s://):
+# server_url = ""
+hub_urls = "https://hub.spacestation14.com/"
+
+[auth]
+# 0 = Опционально, 1 = Обязательно, 2 = Отключено
+mode = 1

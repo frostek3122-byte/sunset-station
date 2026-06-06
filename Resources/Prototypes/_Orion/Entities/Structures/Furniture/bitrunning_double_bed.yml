@@ -1,0 +1,38 @@
+# Double bed + double bedsheets used as decor in bitrunning domains.
+# Simplified from Orion: rendered as standard single-occupant bed/sheets (Orion's DoubleBed/DoubleBedSheet
+# subsystem and construction graph are not ported), so they still load and function on the maps.
+
+- type: entity
+  parent: Bed
+  id: DoubleBed
+  name: double bed
+  description: A large bed for two people.
+  components:
+  - type: Sprite
+    sprite: _Orion/Structures/Furniture/double_bed.rsi
+    state: bed
+  - type: Strap
+    position: Down
+    rotation: -90
+    size: 200
+    buckleOffset: "0,-0.25"
+  - type: PlaceableSurface
+    placeCentered: true
+
+- type: entity
+  parent: BedsheetBase
+  id: DoubleBedsheetBlack
+  name: black double bedsheet
+  components:
+  - type: Sprite
+    sprite: _Orion/Objects/Misc/bedsheets_double.rsi
+    state: double_sheetblack
+
+- type: entity
+  parent: BedsheetBase
+  id: DoubleBedsheetIan
+  name: Ian's double bedsheet
+  components:
+  - type: Sprite
+    sprite: _Orion/Objects/Misc/bedsheets_double.rsi
+    state: double_sheetian

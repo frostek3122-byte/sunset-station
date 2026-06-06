@@ -61448,6 +61448,13 @@ entities:
     - type: Transform
       pos: 13.5,11.5
       parent: 2
+- proto: SpawnPointBitrunner
+  entities:
+  - uid: 12222
+    components:
+    - type: Transform
+      pos: 14.5,11.5
+      parent: 2
 - proto: SpawnPointChaplain
   entities:
   - uid: 9554

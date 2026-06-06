@@ -1,0 +1,56 @@
+- type: job
+  id: Bitrunner
+  name: job-name-bitrunner
+  description: job-description-bitrunner
+  playTimeTracker: JobBitrunner
+  setPreference: true
+  startingGear: BitrunnerGear
+  icon: "JobIconBitrunner"
+  supervisors: job-supervisors-qm
+  goobcoins: 20 #Goob content
+  # Orion-Start
+  salary: 40
+  payrollDepartmentAccount: Cargo
+  # Orion-End
+  access:
+  - Cargo
+  - Bitrun
+  - Maintenance
+  extendedAccess:
+  - Salvage
+  special:
+  - !type:GiveItemOnHolidaySpecial
+    holiday: BoxingDay
+    prototype: BoxCardboard
+
+# Cargo-issued bitrunner outfit. Mirrors the cargo technician loadout (clothing comes from
+# the JobBitrunner roleLoadout, which copies the cargo tech groups). Carries the BitrunnerPDA
+# (cargo/грузчик visuals) which holds the cargo-tied BitrunnerIDCard (job Bitrunner, Cargo access).
+- type: startingGear
+  id: BitrunnerGear
+  equipment:
+    id: BitrunnerPDA
+    ears: ClothingHeadsetCargo
+    pocket1: AppraisalTool
+
+# Customizable loadout for the Bitrunner: identical to the cargo technician's so the role
+# is kitted out as a грузчик. The character editor binds this roleLoadout by id (Job + jobId).
+- type: roleLoadout
+  id: JobBitrunner
+  groups:
+  - Inventory # CorvaxGoob-loadouts
+  - GroupTankHarness
+  - CargoTechnicianHead
+  - CargoTechnicianJumpsuit
+  - CargoTechnicianBackpack
+  - CargoTechnicianOuterClothing
+  - CargoTechnicianShoes
+  - Glasses
+  - Survival
+  - Trinkets
+  - Animals
+  - GroupSpeciesBreathTool
+  # Goobstation - EE Plasmeme Change.
+  - CargoTechnicianEnvirohelm
+  - CargoTechnicianEnvirosuit
+  - CargoTechnicianEnvirogloves

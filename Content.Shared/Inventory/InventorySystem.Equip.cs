@@ -231,6 +231,10 @@ public abstract partial class InventorySystem
     public bool TryEquip(EntityUid actor, EntityUid target, EntityUid itemUid, string slot, bool silent = false, bool force = false, bool predicted = false,
         InventoryComponent? inventory = null, ClothingComponent? clothing = null, bool checkDoafter = false, bool triggerHandContact = false)
     {
+        // Don't try to equip onto a target that is being deleted, or equip an item that is being deleted.
+        if (TerminatingOrDeleted(target) || TerminatingOrDeleted(itemUid))
+            return false;
+
         if (!Resolve(target, ref inventory, false))
         {
             if(!silent)

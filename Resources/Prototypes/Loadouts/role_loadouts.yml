@@ -797,6 +797,28 @@
   - ChemistEnvirogloves
 
 - type: roleLoadout
+  id: JobGeneticist
+  groups:
+  - Inventory # CorvaxGoob-loadouts
+  - GroupTankHarness
+  - GeneticistHead
+  - MedicalMask
+  - GeneticistJumpsuit
+  - MedicalGloves
+  - GeneticistBackpack
+  - GeneticistOuterClothing
+  - MedicalShoes
+  - MedicalEyewear
+  - SurvivalMedical
+  - Trinkets
+  - Animals
+  - GroupSpeciesBreathToolMedical
+  # Goobstation - EE Plasmeme Change.
+  - MedicalDoctorEnvirohelm
+  - MedicalDoctorEnvirosuit
+  - MedicalDoctorEnvirogloves
+
+- type: roleLoadout
   id: JobParamedic
   groups:
   - Inventory # CorvaxGoob-loadouts

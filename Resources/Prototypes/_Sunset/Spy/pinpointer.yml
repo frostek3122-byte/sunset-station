@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ оформление поверх ПЕРЕИСПОЛЬЗОВАННОГО PinpointerBase/PinpointerSystem.
+# Цель пинпойнтера ставит SpyContractSystem при принятии контракта.
+# GenericVisualizer переопределён на состояния, которые есть в предоставленном спрайте
+# (pinonalert / pinonalertdirect / pinonclose / pinonmedium / pinonfar).
+
+- type: entity
+  name: spy pinpointer
+  description: A covert tracker that points to your current contract target.
+  id: SpyPinpointer
+  parent: PinpointerBase
+  components:
+  - type: Sprite
+    sprite: _SunSet/Spy_Sprites/spy_pinpointer.rsi
+    noRot: true
+    layers:
+    - state: pinpointer_hunter
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonalert
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SunSet/Spy_Sprites/spy_pinpointer.rsi
+    state: pinpointer_hunter
+  - type: SpyPinpointer       # НОВЫЙ маркер для поиска пинпойнтера в инвентаре
+  - type: Pinpointer
+    canRetarget: false        # цель назначается только системой контрактов
+    canTargetMultiple: false
+    updateTargetName: true
+  - type: GenericVisualizer
+    visuals:
+      enum.PinpointerVisuals.IsActive:
+        enum.PinpointerLayers.Screen:
+          True: { visible: True }
+          False: { visible: False }
+      enum.PinpointerVisuals.TargetDistance:
+        enum.PinpointerLayers.Screen:
+          Unknown: { state: pinonalert }
+          Reached: { state: pinonalertdirect }
+          Close: { state: pinonclose }
+          Medium: { state: pinonmedium }
+          Far: { state: pinonfar }

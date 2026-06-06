@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ: предметы Spy. Используем три предоставленных спрайта.
+# Spy Uplink ПЕРЕИСПОЛЬЗУЕТ StoreComponent/UplinkComponent + штатный Store UI.
+
+# --- Spy Uplink: центральный аплинк контрактов + магазин наград ---
+- type: entity
+  parent: [ BaseItem, StorePresetSpy ]
+  id: SpyUplink
+  name: spy uplink
+  description: A compact covert terminal. Accept contracts and spend earned credits here.
+  components:
+  - type: Sprite
+    sprite: _SunSet/Spy_Sprites/spy_uplink.rsi
+    layers:
+    - state: spy_uplink1
+  # Item наследуется от BaseItem (generic inhand): у спрайта нет inhand-состояний.
+  - type: SpyUplink           # НОВЫЙ маркер для поиска аплинка в инвентаре
+  # НОВОЕ: дремлющий биокод. Можно установить вербом ПКМ во время игры — после этого
+  # открыть/использовать аплинк сможет только владелец. Скафандром не является — не взрывается.
+  - type: Biocode
+    detonateOnForeignWear: false
+  # Функциональность аплинка обеспечивают Store + StoreUi (как у syndicate uplink);
+  # отдельный UplinkComponent не требуется (его в трейторском флоу вешает код).
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: Store
+    balance:
+      SpyCredit: 0
+
+# --- Spy Tracker: двойной инструмент (жучок слежки / саботаж SMES) ---
+- type: entity
+  parent: BaseItem
+  id: SpyTracker
+  name: spy tracker
+  description: A multipurpose surveillance bug. Plant it near a target or use it to sabotage devices.
+  components:
+  - type: Sprite
+    sprite: _SunSet/Spy_Sprites/spy_tracker.rsi
+    state: bug
+  # Item наследуется от BaseItem (generic inhand): у спрайта нет inhand-состояний.
+  - type: SpyTracker          # НОВЫЙ: логика применения в SpyContractSystem
+
+# --- Spy Invisible Armour: невидимая хамелеон-броня для шпиона ---
+# ПЕРЕИСПОЛЬЗУЕТ ClothingOuterArmourInvisibleChameleon (бронежилет с маскировкой/невидимостью
+# и StripMenuInvisible — не виден в чужом меню обыска). Добавляем SpyOwnerOnlyClothing:
+# снять броню может ТОЛЬКО носитель; другой игрок не снимет её (попытка отменяется), а надеть
+# поверх другую куртку/броню нельзя, пока слот занят.
+- type: entity
+  parent: ClothingOuterArmourInvisibleChameleon
+  id: SpyArmourInvisible
+  name: covert spy armor
+  description: A bluespace-woven vest. Invisible to everyone but you. Only you can take it off.
+  components:
+  - type: SpyOwnerOnlyClothing
+  # Резисты ослаблены в 1.5 раза относительно базовой невидимой брони
+  # (коэффициенты урона выше => защита ниже): 0.35 -> 0.525, 0.2 -> 0.3, 0.5 -> 0.75.
+  - type: Armor
+    coverage:
+    - Chest
+    modifiers:
+      coefficients:
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.525
+        Heat: 0.525
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: StaminaResistance
+    damageCoefficient: 0.75
+
+# =====================================================================================
+# Патроны для пистолета «Кобра» (продаются в аплинке Spy).
+# ПЕРЕИСПОЛЬЗУЕМ безгильзовую цепочку (.25 caseless): магазин/гильза/пуля наследуют штатные
+# базы и спрайты, тег MagazinePistolCaselessRifle подходит Кобре. Добавляем бронебойный вариант.
+# =====================================================================================
+
+# --- Бронебойная пуля .25 (высокий armorPenetration, чуть меньше базового урона) ---
+- type: entity
+  id: BulletCaselessRifleSpyAP
+  name: bullet (.25 caseless AP)
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+    armorPenetration: 0.6
+
+# --- Бронебойная гильза .25 (на базе штатной безгильзовой, со своей пулей) ---
+- type: entity
+  id: CartridgeCaselessRifleSpyAP
+  name: cartridge (.25 caseless AP)
+  parent: BaseCartridgeCaselessRifle
+  components:
+  - type: CartridgeAmmo
+    proto: BulletCaselessRifleSpyAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    - state: tip
+      map: [ "enum.AmmoVisualLayers.Tip" ]
+      color: "#4d4d4d"
+
+# --- Магазин Кобры .25 caseless (обычный, стандартный реролл боеприпаса) ---
+- type: entity
+  id: MagazinePistolCaselessRifleSpy
+  name: pistol magazine (.25 caseless)
+  parent: BaseMagazinePistolCaselessRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeCaselessRifle
+    capacity: 10
+
+# --- Магазин Кобры .25 caseless AP (бронебойный) ---
+- type: entity
+  id: MagazinePistolCaselessRifleSpyAP
+  name: pistol magazine (.25 caseless AP)
+  parent: BaseMagazinePistolCaselessRifle
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeCaselessRifleSpyAP
+    capacity: 10

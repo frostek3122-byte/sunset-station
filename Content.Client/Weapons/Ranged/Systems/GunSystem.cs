@@ -168,7 +168,7 @@ public sealed partial class GunSystem : SharedGunSystem
             sprite[EffectLayers.Unshaded].AutoAnimated = false;
             _sprite.LayerSetSprite((ent, sprite), EffectLayers.Unshaded, rsi);
             _sprite.LayerSetRsiState((ent, sprite), EffectLayers.Unshaded, rsi.RsiState);
-            _sprite.SetScale((ent, sprite), new Vector2(a.Distance, 1f));
+            _sprite.SetScale((ent, sprite), new Vector2(MathF.Max(a.Distance, 0.1f), 1f));
             sprite[EffectLayers.Unshaded].Visible = true;
 
             var anim = new Animation()

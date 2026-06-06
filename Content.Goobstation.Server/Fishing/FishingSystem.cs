@@ -10,6 +10,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Shared.Fishing.Components;
+using Content.Goobstation.Shared.Fishing.Events;
 using Content.Goobstation.Shared.Fishing.Systems;
 using Content.Shared.EntityTable;
 using Content.Shared.Interaction.Events;
@@ -153,6 +154,9 @@ public sealed class FishingSystem : SharedFishingSystem
         direction *= distance / length;
 
         Throwing.TryThrow(fish, direction, 7f);
+
+        var ev = new FishCaughtEvent(fish);
+        RaiseLocalEvent(target, ev);
     }
 
     protected override void CalculateFightingTimings(Entity<ActiveFisherComponent> fisher, ActiveFishingSpotComponent activeSpotComp)

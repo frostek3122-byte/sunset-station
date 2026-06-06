@@ -1,0 +1,380 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ: содержимое Spy Uplink.
+#
+# «Доска контрактов» работает СЛОТАМИ ПО СЛОЖНОСТИ: три слота (Easy/Medium/Hard, цена 0).
+# Покупка слота поднимает SpyAcceptContractEvent с нужной сложностью — SpyContractSystem
+# выбирает случайный контракт этой сложности, у которого есть валидная цель на станции.
+# Листинг «Сбросить контракт» поднимает SpyAbandonContractEvent (с штрафом репутации).
+#
+# Порядок слотов задаётся priority (меньше = выше): Hard -> Medium -> Easy -> Сбросить.
+#
+# Награды — листинги за SpyCredit; в качестве предметов ПЕРЕИСПОЛЬЗУЕМ готовые предметы
+# других антагонистов SS14, приближённые к роли шпиона (стелс/маскировка/саботаж/химия).
+# ЭКОНОМИКА (перебаланс): награды контрактов снижены (см. SpyContractSystem: Easy/Medium/Hard
+# = 25/50/100), а цены предметов повышены — теперь снаряжение требует нескольких контрактов.
+
+# --- Доска контрактов: слоты по сложности (цена 0, выбор случайного контракта) ---
+- type: listing
+  id: SpyContractSlotHard
+  name: spy-slot-hard-name
+  description: spy-slot-hard-desc
+  priority: -3
+  productEvent: !type:SpyAcceptContractEvent
+    difficulty: Hard
+  raiseProductEventOnUser: true
+  cost:
+    SpyCredit: 0
+  categories:
+  - SpyContracts
+
+- type: listing
+  id: SpyContractSlotMedium
+  name: spy-slot-medium-name
+  description: spy-slot-medium-desc
+  priority: -2
+  productEvent: !type:SpyAcceptContractEvent
+    difficulty: Medium
+  raiseProductEventOnUser: true
+  cost:
+    SpyCredit: 0
+  categories:
+  - SpyContracts
+
+- type: listing
+  id: SpyContractSlotEasy
+  name: spy-slot-easy-name
+  description: spy-slot-easy-desc
+  priority: -1
+  productEvent: !type:SpyAcceptContractEvent
+    difficulty: Easy
+  raiseProductEventOnUser: true
+  cost:
+    SpyCredit: 0
+  categories:
+  - SpyContracts
+
+# --- Сброс текущего контракта (чтобы взять слот другой сложности) ---
+- type: listing
+  id: SpyContractAbandon
+  name: spy-abandon-name
+  description: spy-abandon-desc
+  priority: 0
+  productEvent: !type:SpyAbandonContractEvent
+  raiseProductEventOnUser: true
+  cost:
+    SpyCredit: 0
+  categories:
+  - SpyContracts
+
+# =====================================================================================
+# SpyEspionage — маскировка и шпионаж (хамелеон-кит, импланты, термалки, невидимая броня)
+# =====================================================================================
+- type: listing
+  id: SpyListingChameleonBackpack
+  name: spy-listing-chameleon-backpack-name
+  description: spy-listing-chameleon-backpack-desc
+  productEntity: ClothingBackpackChameleonFill
+  cost:
+    SpyCredit: 150
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingChameleonShoes
+  name: spy-listing-chameleon-shoes-name
+  description: spy-listing-chameleon-shoes-desc
+  productEntity: ClothingShoesChameleonNoSlips
+  cost:
+    SpyCredit: 110
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingChameleonGloves
+  name: spy-listing-chameleon-gloves-name
+  description: spy-listing-chameleon-gloves-desc
+  productEntity: ClothingHandsChameleonThief
+  cost:
+    SpyCredit: 110
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingChameleonMask
+  name: spy-listing-chameleon-mask-name
+  description: spy-listing-chameleon-mask-desc
+  productEntity: ClothingMaskGasChameleon
+  cost:
+    SpyCredit: 90
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingChameleonProjector
+  name: spy-listing-chameleon-projector-name
+  description: spy-listing-chameleon-projector-desc
+  productEntity: ChameleonProjector
+  cost:
+    SpyCredit: 220
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingAgentId
+  name: spy-listing-agentid-name
+  description: spy-listing-agentid-desc
+  productEntity: AgentIDCard
+  cost:
+    SpyCredit: 150
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingThermals
+  name: spy-listing-thermals-name
+  description: spy-listing-thermals-desc
+  productEntity: ClothingEyesThermalVisionGogglesSyndie
+  cost:
+    SpyCredit: 180
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingStorageImplant
+  name: spy-listing-storage-implant-name
+  description: spy-listing-storage-implant-desc
+  productEntity: StorageImplanter
+  cost:
+    SpyCredit: 220
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingDnaScrambler
+  name: spy-listing-dna-scrambler-name
+  description: spy-listing-dna-scrambler-desc
+  productEntity: DnaScramblerImplanter
+  cost:
+    SpyCredit: 150
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingFreedomImplant
+  name: spy-listing-freedom-implant-name
+  description: spy-listing-freedom-implant-desc
+  productEntity: FreedomImplanter
+  cost:
+    SpyCredit: 160
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingEscapeImplant
+  name: spy-listing-escape-implant-name
+  description: spy-listing-escape-implant-desc
+  productEntity: ScramImplanter
+  cost:
+    SpyCredit: 200
+  categories:
+  - SpyEspionage
+
+- type: listing
+  id: SpyListingInvisibleArmour
+  name: spy-listing-invisible-armour-name
+  description: spy-listing-invisible-armour-desc
+  productEntity: SpyArmourInvisible
+  cost:
+    SpyCredit: 400
+  categories:
+  - SpyEspionage
+
+# =====================================================================================
+# SpyWeapons — стелс-оружие и боеприпасы к «Кобре»
+# =====================================================================================
+- type: listing
+  id: SpyListingCobra
+  name: spy-listing-cobra-name
+  description: spy-listing-cobra-desc
+  productEntity: WeaponPistolCobra
+  cost:
+    SpyCredit: 300
+  categories:
+  - SpyWeapons
+
+- type: listing
+  id: SpyListingCobraMag
+  name: spy-listing-cobra-mag-name
+  description: spy-listing-cobra-mag-desc
+  productEntity: MagazinePistolCaselessRifleSpy
+  cost:
+    SpyCredit: 60
+  categories:
+  - SpyWeapons
+
+- type: listing
+  id: SpyListingCobraMagAp
+  name: spy-listing-cobra-mag-ap-name
+  description: spy-listing-cobra-mag-ap-desc
+  productEntity: MagazinePistolCaselessRifleSpyAP
+  cost:
+    SpyCredit: 180
+  categories:
+  - SpyWeapons
+
+- type: listing
+  id: SpyListingEnergyDagger
+  name: spy-listing-energydagger-name
+  description: spy-listing-energydagger-desc
+  productEntity: EnergyDaggerBox
+  cost:
+    SpyCredit: 220
+  categories:
+  - SpyWeapons
+
+- type: listing
+  id: SpyListingThrowingKnives
+  name: spy-listing-throwing-knives-name
+  description: spy-listing-throwing-knives-desc
+  productEntity: ThrowingKnivesKit
+  cost:
+    SpyCredit: 150
+  categories:
+  - SpyWeapons
+
+- type: listing
+  id: SpyListingHypopen
+  name: spy-listing-hypopen-name
+  description: spy-listing-hypopen-desc
+  productEntity: HypopenBox
+  cost:
+    SpyCredit: 180
+  categories:
+  - SpyWeapons
+
+# =====================================================================================
+# SpyGear — саботаж (приближено к снаряжению агента синдиката)
+# =====================================================================================
+- type: listing
+  id: SpyListingSmokeGrenade
+  name: spy-listing-smoke-name
+  description: spy-listing-smoke-desc
+  productEntity: SmokeGrenade
+  cost:
+    SpyCredit: 80
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingEmpGrenade
+  name: spy-listing-emp-name
+  description: spy-listing-emp-desc
+  productEntity: EmpGrenade
+  cost:
+    SpyCredit: 110
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingSignaller
+  name: spy-listing-signaller-name
+  description: spy-listing-signaller-desc
+  productEntity: RemoteSignaller
+  cost:
+    SpyCredit: 80
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingRadioJammer
+  name: spy-listing-radio-jammer-name
+  description: spy-listing-radio-jammer-desc
+  productEntity: RadioJammer
+  cost:
+    SpyCredit: 180
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingAccessBreaker
+  name: spy-listing-access-breaker-name
+  description: spy-listing-access-breaker-desc
+  productEntity: AccessBreaker
+  cost:
+    SpyCredit: 150
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingJawsOfLife
+  name: spy-listing-jaws-name
+  description: spy-listing-jaws-desc
+  productEntity: SyndicateJawsOfLife
+  cost:
+    SpyCredit: 220
+  categories:
+  - SpyGear
+
+- type: listing
+  id: SpyListingPowerSink
+  name: spy-listing-powersink-name
+  description: spy-listing-powersink-desc
+  productEntity: PowerSink
+  cost:
+    SpyCredit: 260
+  categories:
+  - SpyGear
+
+# =====================================================================================
+# SpyMedical — химия и медицина (бутылочки реагентов + боевая аптечка)
+# Реагентные бутылочки и аптечка ПЕРЕИСПОЛЬЗУЮТ штатные предметы (свои спрайты/детали).
+# =====================================================================================
+- type: listing
+  id: SpyListingBottlePax
+  name: spy-listing-pax-name
+  description: spy-listing-pax-desc
+  productEntity: ChemistryBottlePax
+  cost:
+    SpyCredit: 90
+  categories:
+  - SpyMedical
+
+- type: listing
+  id: SpyListingBottleNocturine
+  name: spy-listing-nocturine-name
+  description: spy-listing-nocturine-desc
+  productEntity: ChemistryBottleNocturine
+  cost:
+    SpyCredit: 140
+  categories:
+  - SpyMedical
+
+- type: listing
+  id: SpyListingBottleOmnizine
+  name: spy-listing-omnizine-name
+  description: spy-listing-omnizine-desc
+  productEntity: ChemistryBottleOmnizine
+  cost:
+    SpyCredit: 120
+  categories:
+  - SpyMedical
+
+- type: listing
+  id: SpyListingBottleMuteToxin
+  name: spy-listing-mute-toxin-name
+  description: spy-listing-mute-toxin-desc
+  productEntity: ChemistryBottleMuteToxin
+  cost:
+    SpyCredit: 130
+  categories:
+  - SpyMedical
+
+- type: listing
+  id: SpyListingCombatMedkit
+  name: spy-listing-combat-medkit-name
+  description: spy-listing-combat-medkit-desc
+  productEntity: MedkitCombatFilled
+  cost:
+    SpyCredit: 200
+  categories:
+  - SpyMedical

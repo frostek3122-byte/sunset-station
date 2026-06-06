@@ -1,0 +1,6 @@
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectBitrunningExitBlindness
+  name: neuro blindness
+  components:
+  - type: BitrunningExitBlindnessStatusEffect

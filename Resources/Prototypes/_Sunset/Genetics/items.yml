@@ -9,11 +9,11 @@
   description: A single-use injector loaded with a genetic sample. Use it on someone to rewrite their genes.
   components:
   - type: Sprite
-    sprite: Objects/Specific/Chemistry/syringe.rsi
-    state: syringe_base0
+    sprite: _SunSet/Objects/Specific/Chemistry/syringe.rsi
+    state: icon
   - type: Item
     size: Tiny
-    sprite: Objects/Specific/Chemistry/syringe.rsi
+    sprite: _SunSet/Objects/Specific/Chemistry/syringe.rsi
     heldPrefix: fill-3
   - type: GeneticInjector
     uses: 1

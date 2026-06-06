@@ -1,0 +1,13 @@
+# Dedicated job spawn point for the Bitrunner role. Place it on station maps (cargo area)
+# so bitrunners arrive at their own spot instead of the generic latejoin spawn.
+- type: entity
+  id: SpawnPointBitrunner
+  parent: SpawnPointJobBase
+  name: bitrunner
+  components:
+  - type: SpawnPoint
+    job_id: Bitrunner
+  - type: Sprite
+    layers:
+      - state: green
+      - state: cargo_tech

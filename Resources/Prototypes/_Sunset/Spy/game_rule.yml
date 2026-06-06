@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ: game rule антагониста Spy. ПЕРЕИСПОЛЬЗУЕТ AntagSelection/AntagObjectives (как Thief),
+# добавляет наш SpyRule (брифинг + рантайм-состояние контрактов).
+
+- type: entity
+  parent: BaseGameRule
+  id: Spy
+  components:
+  - type: SpyRule
+    requiredContracts: 3
+  - type: AntagObjectives
+    objectives:
+    - SpyContractsObjective
+  - type: AntagSelection
+    agentName: spy-round-end-agent-name
+    definitions:
+    - prefRoles: [ Spy ]
+      max: 3
+      playerRatio: 15
+      allowNonHumans: false
+      multiAntagSetting: NotExclusive
+      startingGear: SpyGear
+      mindRoles:
+      - MindRoleSpy

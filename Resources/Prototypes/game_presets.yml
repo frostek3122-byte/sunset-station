@@ -234,6 +234,19 @@
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
 
+# _Sunset: отдельный пресет режима Spy (плюс Spy подмешивается в Secret, см. roundstart.yml).
+- type: gamePreset
+  id: Spy
+  alias:
+    - spy
+  name: spy-title
+  description: spy-description
+  showInVote: false
+  rules:
+  - Spy
+  - SubGamemodesRule
+  - BasicStationEventScheduler
+
 - type: gamePreset
   id: Deathmatch
   alias:

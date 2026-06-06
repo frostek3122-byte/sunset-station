@@ -1,0 +1,18 @@
+# Bitrunner PDA. Reuses the cargo (грузчик) visuals but issues the bitrunner ID card.
+- type: entity
+  parent: BasePDA
+  id: BitrunnerPDA
+  name: bitrunner PDA
+  description: PDA for the guys that dive into the cyberspace.
+  components:
+  - type: Pda
+    id: BitrunnerIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-cargo
+  - type: PdaBorderColor
+    borderColor: "#e39751"
+  - type: Icon
+    state: pda-cargo

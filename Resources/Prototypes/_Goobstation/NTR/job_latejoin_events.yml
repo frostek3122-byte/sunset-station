@@ -65,3 +65,4 @@
   - type: LateJobUnlockRule
     jobsToAdd:
       MedicalDoctor: 2
+      Geneticist: 1

@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "license": null,
+    "copyright": null,
+    "size": {
+        "x": 48,
+        "y": 48
+    },
+    "states": [
+        {
+            "name": "glitch",
+            "delays": [
+                [
+                    0.15,
+                    0.1,
+                    0.05,
+                    0.15,
+                    0.1,
+                    0.05,
+                    0.15,
+                    0.1,
+                    0.05
+                ]
+            ]
+        },
+        {
+            "name": "redshift"
+        }
+    ]
+}

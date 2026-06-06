@@ -60,4 +60,7 @@
   id: JobBrigmedic
 
 - type: playTimeTracker
+  id: JobGeneticist
+
+- type: playTimeTracker
   id: JobRoboticist

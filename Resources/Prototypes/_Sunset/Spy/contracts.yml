@@ -1,0 +1,365 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# НОВОЕ: пул шаблонов контрактов Spy (Bounty System). Сами цели на станции, эффекты и награды
+# обрабатывает SpyContractSystem; здесь — только описание контрактов.
+#
+# Поля:
+#   contractType:  Surveillance (стоять рядом, статично) | SurveillanceProximity (быть рядом,
+#                  можно двигаться) | Sabotage (короткий DoAfter + эффект) | CollectData (скачать данные).
+#   difficulty:    Easy | Medium | Hard. Награда вычисляется из сложности автоматически
+#                  (Easy=50 / Medium=100 / Hard=200 SpyCredit), если поле reward не задано явно.
+#   radius:        радиус удержания рядом для SurveillanceProximity (в тайлах).
+#   sabotageEffect: DrainBattery | BoltDoor | EmpPulse | BreakDevice (для Sabotage).
+#   targetJobs:    фильтр цели по должности (для слежки за конкретными членами экипажа).
+#   targetWhitelist: какие сущности могут быть целью (стандартный EntityWhitelist).
+
+# =====================================================================================
+# СЕМЕЙСТВО 1. Слежка за экипажем (SurveillanceProximity, фильтр по должности).
+# Нужно держаться рядом с целью-человеком заданное время; цель может перемещаться.
+# =====================================================================================
+
+# Easy: любой член экипажа.
+- type: spyContract
+  id: SpyContractWatchCrew
+  contractType: SurveillanceProximity
+  difficulty: Easy
+  name: spy-contract-watch-crew-name
+  description: spy-contract-watch-crew-desc
+  duration: 120
+  radius: 4
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+
+# Medium: Старший инженер.
+- type: spyContract
+  id: SpyContractWatchCe
+  contractType: SurveillanceProximity
+  difficulty: Medium
+  name: spy-contract-watch-ce-name
+  description: spy-contract-watch-ce-desc
+  duration: 180
+  radius: 4
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - ChiefEngineer
+
+# Medium: Главный врач.
+- type: spyContract
+  id: SpyContractWatchCmo
+  contractType: SurveillanceProximity
+  difficulty: Medium
+  name: spy-contract-watch-cmo-name
+  description: spy-contract-watch-cmo-desc
+  duration: 180
+  radius: 4
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - ChiefMedicalOfficer
+
+# Hard: Глава Службы Безопасности.
+- type: spyContract
+  id: SpyContractWatchHos
+  contractType: SurveillanceProximity
+  difficulty: Hard
+  name: spy-contract-watch-hos-name
+  description: spy-contract-watch-hos-desc
+  duration: 300
+  radius: 4
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - HeadOfSecurity
+
+# Hard: Капитан.
+- type: spyContract
+  id: SpyContractWatchCaptain
+  contractType: SurveillanceProximity
+  difficulty: Hard
+  name: spy-contract-watch-captain-name
+  description: spy-contract-watch-captain-desc
+  duration: 300
+  radius: 4
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - Captain
+
+# =====================================================================================
+# СЕМЕЙСТВО 2. Слежка за объектами/устройствами (SurveillanceProximity, статичные цели).
+# Нужно держаться рядом с устройством заданное время (можно перемещаться в радиусе).
+# =====================================================================================
+
+# Существующий контракт: слежка за телеком-сервером (СТАТИЧНАЯ, оставлен как есть).
+# Difficulty проставлен, явная награда убрана — теперь считается из сложности.
+- type: spyContract
+  id: SpyContractSurveillanceTelecoms
+  contractType: Surveillance
+  difficulty: Medium
+  name: spy-contract-surveillance-telecoms-name
+  description: spy-contract-surveillance-telecoms-desc
+  duration: 300
+  targetWhitelist:
+    components:
+    - TelecomServer
+
+# Easy: консоль связи.
+- type: spyContract
+  id: SpyContractWatchComms
+  contractType: SurveillanceProximity
+  difficulty: Easy
+  name: spy-contract-watch-comms-name
+  description: spy-contract-watch-comms-desc
+  duration: 120
+  radius: 3
+  targetWhitelist:
+    components:
+    - CommunicationsConsole
+
+# Easy: APC.
+- type: spyContract
+  id: SpyContractWatchApc
+  contractType: SurveillanceProximity
+  difficulty: Easy
+  name: spy-contract-watch-apc-name
+  description: spy-contract-watch-apc-desc
+  duration: 120
+  radius: 3
+  targetWhitelist:
+    components:
+    - Apc
+
+# Medium: научный сервер.
+- type: spyContract
+  id: SpyContractWatchResearch
+  contractType: SurveillanceProximity
+  difficulty: Medium
+  name: spy-contract-watch-research-name
+  description: spy-contract-watch-research-desc
+  duration: 180
+  radius: 3
+  targetWhitelist:
+    components:
+    - ResearchServer
+
+# Hard: генератор гравитации.
+- type: spyContract
+  id: SpyContractWatchGravity
+  contractType: SurveillanceProximity
+  difficulty: Hard
+  name: spy-contract-watch-gravity-name
+  description: spy-contract-watch-gravity-desc
+  duration: 240
+  radius: 3
+  targetWhitelist:
+    components:
+    - GravityGenerator
+
+# =====================================================================================
+# СЕМЕЙСТВО 3. Саботаж устройств (Sabotage, короткий DoAfter + эффект).
+# =====================================================================================
+
+# Существующий контракт: саботаж SMES (разрядка). Оставлен; добавлена сложность,
+# явная награда убрана (считается из сложности). drainBatteryOnComplete сохранён для совместимости.
+- type: spyContract
+  id: SpyContractSabotageSmes
+  contractType: Sabotage
+  difficulty: Hard
+  name: spy-contract-sabotage-smes-name
+  description: spy-contract-sabotage-smes-desc
+  duration: 30
+  drainBatteryOnComplete: true
+  targetWhitelist:
+    components:
+    - Smes
+
+# Easy: разрядить APC.
+- type: spyContract
+  id: SpyContractSabotageApc
+  contractType: Sabotage
+  difficulty: Easy
+  name: spy-contract-sabotage-apc-name
+  description: spy-contract-sabotage-apc-desc
+  duration: 20
+  sabotageEffect: DrainBattery
+  targetWhitelist:
+    components:
+    - Apc
+
+# Easy: заблокировать дверь болтами.
+- type: spyContract
+  id: SpyContractSabotageDoor
+  contractType: Sabotage
+  difficulty: Easy
+  name: spy-contract-sabotage-door-name
+  description: spy-contract-sabotage-door-desc
+  duration: 15
+  sabotageEffect: BoltDoor
+  targetWhitelist:
+    components:
+    - DoorBolt
+
+# Medium: вывести из строя консоль связи (ЭМИ).
+- type: spyContract
+  id: SpyContractSabotageComms
+  contractType: Sabotage
+  difficulty: Medium
+  name: spy-contract-sabotage-comms-name
+  description: spy-contract-sabotage-comms-desc
+  duration: 25
+  sabotageEffect: EmpPulse
+  targetWhitelist:
+    components:
+    - CommunicationsConsole
+
+# Hard: отключить генератор гравитации на 5 минут (без разрушения).
+- type: spyContract
+  id: SpyContractSabotageGravity
+  contractType: Sabotage
+  difficulty: Hard
+  name: spy-contract-sabotage-gravity-name
+  description: spy-contract-sabotage-gravity-desc
+  duration: 30
+  sabotageEffect: DisableMachine
+  targetWhitelist:
+    components:
+    - GravityGenerator
+
+# =====================================================================================
+# СЕМЕЙСТВО 4. Сбор данных (CollectData, короткий DoAfter «скачивания», без разрушения цели).
+# =====================================================================================
+
+# Easy: скопировать данные с ID-карты.
+- type: spyContract
+  id: SpyContractCollectId
+  contractType: CollectData
+  difficulty: Easy
+  name: spy-contract-collect-id-name
+  description: spy-contract-collect-id-desc
+  duration: 10
+  targetWhitelist:
+    components:
+    - IdCard
+
+# Medium: выгрузить данные с консоли связи.
+- type: spyContract
+  id: SpyContractCollectComms
+  contractType: CollectData
+  difficulty: Medium
+  name: spy-contract-collect-comms-name
+  description: spy-contract-collect-comms-desc
+  duration: 20
+  targetWhitelist:
+    components:
+    - CommunicationsConsole
+
+# Medium: украсть исследования с научного сервера.
+- type: spyContract
+  id: SpyContractCollectResearch
+  contractType: CollectData
+  difficulty: Medium
+  name: spy-contract-collect-research-name
+  description: spy-contract-collect-research-desc
+  duration: 25
+  targetWhitelist:
+    components:
+    - ResearchServer
+
+# Hard: перехватить трафик телеком-сервера.
+- type: spyContract
+  id: SpyContractCollectTelecoms
+  contractType: CollectData
+  difficulty: Hard
+  name: spy-contract-collect-telecoms-name
+  description: spy-contract-collect-telecoms-desc
+  duration: 30
+  targetWhitelist:
+    components:
+    - TelecomServer
+
+# =====================================================================================
+# СЕМЕЙСТВО 5. Заказное убийство (Assassinate). Цель — конкретный член экипажа.
+# Контракт засчитывается, ТОЛЬКО если цель умирает и убил её сам Spy (см. SpyContractSystem).
+# Spy Tracker для этого типа не используется; пинпойнтер наводится на цель при выдаче.
+# =====================================================================================
+
+# Medium: убить любого члена экипажа.
+- type: spyContract
+  id: SpyContractKillCrew
+  contractType: Assassinate
+  difficulty: Medium
+  name: spy-contract-kill-crew-name
+  description: spy-contract-kill-crew-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+
+# Hard: убить Старшего инженера.
+- type: spyContract
+  id: SpyContractKillCe
+  contractType: Assassinate
+  difficulty: Hard
+  name: spy-contract-kill-ce-name
+  description: spy-contract-kill-ce-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - ChiefEngineer
+
+# Hard: убить Главного врача.
+- type: spyContract
+  id: SpyContractKillCmo
+  contractType: Assassinate
+  difficulty: Hard
+  name: spy-contract-kill-cmo-name
+  description: spy-contract-kill-cmo-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - ChiefMedicalOfficer
+
+# Hard: убить Главу персонала.
+- type: spyContract
+  id: SpyContractKillHop
+  contractType: Assassinate
+  difficulty: Hard
+  name: spy-contract-kill-hop-name
+  description: spy-contract-kill-hop-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - HeadOfPersonnel
+
+# Hard: убить Главу Службы Безопасности.
+- type: spyContract
+  id: SpyContractKillHos
+  contractType: Assassinate
+  difficulty: Hard
+  name: spy-contract-kill-hos-name
+  description: spy-contract-kill-hos-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - HeadOfSecurity
+
+# Hard: убить Капитана.
+- type: spyContract
+  id: SpyContractKillCaptain
+  contractType: Assassinate
+  difficulty: Hard
+  name: spy-contract-kill-captain-name
+  description: spy-contract-kill-captain-desc
+  targetWhitelist:
+    components:
+    - HumanoidAppearance
+  targetJobs:
+  - Captain

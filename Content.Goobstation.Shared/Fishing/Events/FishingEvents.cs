@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Serialization;
 
 namespace Content.Goobstation.Shared.Fishing.Events;
@@ -12,6 +13,19 @@ namespace Content.Goobstation.Shared.Fishing.Events;
 public sealed partial class ThrowFishingLureActionEvent : WorldTargetActionEvent;
 
 public sealed partial class PullFishingLureActionEvent : InstantActionEvent;
+
+/// <summary>
+/// Raised directed on the fisher entity when a fish reward is produced and thrown to them.
+/// </summary>
+public sealed class FishCaughtEvent : EntityEventArgs
+{
+    public readonly EntityUid Fish;
+
+    public FishCaughtEvent(EntityUid fish)
+    {
+        Fish = fish;
+    }
+}
 
 [Serializable, NetSerializable]
 public sealed class ActiveFishingSpotComponentState : ComponentState

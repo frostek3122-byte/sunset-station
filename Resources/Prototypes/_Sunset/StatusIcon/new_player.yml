@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: newPlayerIcon
+  id: NewPlayerIcon
+  icon:
+    sprite: /Textures/_SunSet/New_player/new_guy.rsi
+    state: New_member_icon
+  locationPreference: Right
+  priority: 12

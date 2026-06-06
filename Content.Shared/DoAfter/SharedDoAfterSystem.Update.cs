@@ -106,9 +106,20 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         var xformQuery = GetEntityQuery<TransformComponent>();
         var handsQuery = GetEntityQuery<HandsComponent>();
 
+        // Collect entities into a list first to avoid "Collection was modified" errors
+        // when events raised during Update cause component additions/removals.
+        var entities = new List<(EntityUid Uid, ActiveDoAfterComponent Active, DoAfterComponent Comp)>();
         var enumerator = EntityQueryEnumerator<ActiveDoAfterComponent, DoAfterComponent>();
         while (enumerator.MoveNext(out var uid, out var active, out var comp))
         {
+            entities.Add((uid, active, comp));
+        }
+
+        foreach (var (uid, active, comp) in entities)
+        {
+            if (!Exists(uid))
+                continue;
+
             Update(uid, active, comp, time, xformQuery, handsQuery);
         }
     }

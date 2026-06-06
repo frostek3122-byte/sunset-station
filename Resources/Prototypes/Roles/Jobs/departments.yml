@@ -108,6 +108,7 @@
   - CargoTechnician
   - Quartermaster
   - SalvageSpecialist
+  - Bitrunner
 
 - type: department
   id: Civilian
@@ -210,6 +211,7 @@
   roles:
   - Chemist
   - ChiefMedicalOfficer
+  - Geneticist # Goobstation
   - MedicalDoctor
   - MedicalIntern
   - Psychologist

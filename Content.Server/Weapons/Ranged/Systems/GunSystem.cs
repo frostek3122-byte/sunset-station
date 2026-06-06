@@ -612,7 +612,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 var coords = fromCoordinates.Offset(angle.ToVec() * (distance + 0.5f) / 2);
                 var netCoords = GetNetCoordinates(coords);
 
-                sprites.Add((netCoords, angle, hitscan.TravelFlash, distance - 1.5f));
+                sprites.Add((netCoords, angle, hitscan.TravelFlash, MathF.Max(distance - 1.5f, 0.1f)));
             }
         }
 
