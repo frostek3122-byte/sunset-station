@@ -4,13 +4,19 @@
 #
 # Поля:
 #   contractType:  Surveillance (стоять рядом, статично) | SurveillanceProximity (быть рядом,
-#                  можно двигаться) | Sabotage (короткий DoAfter + эффект) | CollectData (скачать данные).
+#                  можно двигаться) | Sabotage (короткий DoAfter + эффект) | CollectData (скачать данные) |
+#                  Assassinate (убить цель собственноручно, таймера нет).
 #   difficulty:    Easy | Medium | Hard. Награда вычисляется из сложности автоматически
-#                  (Easy=50 / Medium=100 / Hard=200 SpyCredit), если поле reward не задано явно.
+#                  (Easy=25 / Medium=50 / Hard=100 SpyCredit), если поле reward не задано явно.
+#   duration:      сколько секунд выполняется контракт (DoAfter / накопление слежки).
+#                  БАЛАНС ВРЕМЕНИ: у ВСЕХ таймерных контрактов время держится в диапазоне 30–60 сек
+#                  по сложности (Easy=30 / Medium=45 / Hard=60). У Assassinate таймера нет.
 #   radius:        радиус удержания рядом для SurveillanceProximity (в тайлах).
-#   sabotageEffect: DrainBattery | BoltDoor | EmpPulse | BreakDevice (для Sabotage).
-#   targetJobs:    фильтр цели по должности (для слежки за конкретными членами экипажа).
+#   sabotageEffect: DrainBattery | BoltDoor | EmpPulse | BreakDevice | DisableMachine (для Sabotage).
+#   targetJobs:    фильтр цели по должности (для слежки/убийства за конкретными членами экипажа).
 #   targetWhitelist: какие сущности могут быть целью (стандартный EntityWhitelist).
+#                  Для «ценных предметов» используем requireAll + [Item, StealTarget] —
+#                  цель обязана быть носимым предметом И значимой целью кражи.
 
 # =====================================================================================
 # СЕМЕЙСТВО 1. Слежка за экипажем (SurveillanceProximity, фильтр по должности).
@@ -24,7 +30,7 @@
   difficulty: Easy
   name: spy-contract-watch-crew-name
   description: spy-contract-watch-crew-desc
-  duration: 120
+  duration: 30
   radius: 4
   targetWhitelist:
     components:
@@ -37,7 +43,7 @@
   difficulty: Medium
   name: spy-contract-watch-ce-name
   description: spy-contract-watch-ce-desc
-  duration: 180
+  duration: 45
   radius: 4
   targetWhitelist:
     components:
@@ -52,7 +58,7 @@
   difficulty: Medium
   name: spy-contract-watch-cmo-name
   description: spy-contract-watch-cmo-desc
-  duration: 180
+  duration: 45
   radius: 4
   targetWhitelist:
     components:
@@ -67,7 +73,7 @@
   difficulty: Hard
   name: spy-contract-watch-hos-name
   description: spy-contract-watch-hos-desc
-  duration: 300
+  duration: 60
   radius: 4
   targetWhitelist:
     components:
@@ -82,7 +88,7 @@
   difficulty: Hard
   name: spy-contract-watch-captain-name
   description: spy-contract-watch-captain-desc
-  duration: 300
+  duration: 60
   radius: 4
   targetWhitelist:
     components:
@@ -103,7 +109,7 @@
   difficulty: Medium
   name: spy-contract-surveillance-telecoms-name
   description: spy-contract-surveillance-telecoms-desc
-  duration: 300
+  duration: 45
   targetWhitelist:
     components:
     - TelecomServer
@@ -115,7 +121,7 @@
   difficulty: Easy
   name: spy-contract-watch-comms-name
   description: spy-contract-watch-comms-desc
-  duration: 120
+  duration: 30
   radius: 3
   targetWhitelist:
     components:
@@ -128,7 +134,7 @@
   difficulty: Easy
   name: spy-contract-watch-apc-name
   description: spy-contract-watch-apc-desc
-  duration: 120
+  duration: 30
   radius: 3
   targetWhitelist:
     components:
@@ -141,7 +147,7 @@
   difficulty: Medium
   name: spy-contract-watch-research-name
   description: spy-contract-watch-research-desc
-  duration: 180
+  duration: 45
   radius: 3
   targetWhitelist:
     components:
@@ -154,11 +160,31 @@
   difficulty: Hard
   name: spy-contract-watch-gravity-name
   description: spy-contract-watch-gravity-desc
-  duration: 240
+  duration: 60
   radius: 3
   targetWhitelist:
     components:
     - GravityGenerator
+
+# =====================================================================================
+# СЕМЕЙСТВО 2b. НОВОЕ. Слежка/сбор по ценным предметам (StealTarget).
+# Цель — значимый носимый предмет (как цели кражи у вора): голова ИИ, медали, реликвии и т.п.
+# =====================================================================================
+
+# Medium: проследить за ценным предметом (быть рядом, можно перемещаться).
+- type: spyContract
+  id: SpyContractWatchValuable
+  contractType: SurveillanceProximity
+  difficulty: Medium
+  name: spy-contract-watch-valuable-name
+  description: spy-contract-watch-valuable-desc
+  duration: 45
+  radius: 4
+  targetWhitelist:
+    requireAll: true
+    components:
+    - Item
+    - StealTarget
 
 # =====================================================================================
 # СЕМЕЙСТВО 3. Саботаж устройств (Sabotage, короткий DoAfter + эффект).
@@ -172,7 +198,7 @@
   difficulty: Hard
   name: spy-contract-sabotage-smes-name
   description: spy-contract-sabotage-smes-desc
-  duration: 30
+  duration: 60
   drainBatteryOnComplete: true
   targetWhitelist:
     components:
@@ -185,7 +211,7 @@
   difficulty: Easy
   name: spy-contract-sabotage-apc-name
   description: spy-contract-sabotage-apc-desc
-  duration: 20
+  duration: 30
   sabotageEffect: DrainBattery
   targetWhitelist:
     components:
@@ -198,7 +224,7 @@
   difficulty: Easy
   name: spy-contract-sabotage-door-name
   description: spy-contract-sabotage-door-desc
-  duration: 15
+  duration: 30
   sabotageEffect: BoltDoor
   targetWhitelist:
     components:
@@ -211,7 +237,7 @@
   difficulty: Medium
   name: spy-contract-sabotage-comms-name
   description: spy-contract-sabotage-comms-desc
-  duration: 25
+  duration: 45
   sabotageEffect: EmpPulse
   targetWhitelist:
     components:
@@ -224,7 +250,7 @@
   difficulty: Hard
   name: spy-contract-sabotage-gravity-name
   description: spy-contract-sabotage-gravity-desc
-  duration: 30
+  duration: 60
   sabotageEffect: DisableMachine
   targetWhitelist:
     components:
@@ -241,7 +267,7 @@
   difficulty: Easy
   name: spy-contract-collect-id-name
   description: spy-contract-collect-id-desc
-  duration: 10
+  duration: 30
   targetWhitelist:
     components:
     - IdCard
@@ -253,7 +279,7 @@
   difficulty: Medium
   name: spy-contract-collect-comms-name
   description: spy-contract-collect-comms-desc
-  duration: 20
+  duration: 45
   targetWhitelist:
     components:
     - CommunicationsConsole
@@ -265,7 +291,7 @@
   difficulty: Medium
   name: spy-contract-collect-research-name
   description: spy-contract-collect-research-desc
-  duration: 25
+  duration: 45
   targetWhitelist:
     components:
     - ResearchServer
@@ -277,15 +303,30 @@
   difficulty: Hard
   name: spy-contract-collect-telecoms-name
   description: spy-contract-collect-telecoms-desc
-  duration: 30
+  duration: 60
   targetWhitelist:
     components:
     - TelecomServer
+
+# Hard: НОВОЕ. Скопировать данные с ценного предмета (значимая цель кражи).
+- type: spyContract
+  id: SpyContractCollectValuable
+  contractType: CollectData
+  difficulty: Hard
+  name: spy-contract-collect-valuable-name
+  description: spy-contract-collect-valuable-desc
+  duration: 60
+  targetWhitelist:
+    requireAll: true
+    components:
+    - Item
+    - StealTarget
 
 # =====================================================================================
 # СЕМЕЙСТВО 5. Заказное убийство (Assassinate). Цель — конкретный член экипажа.
 # Контракт засчитывается, ТОЛЬКО если цель умирает и убил её сам Spy (см. SpyContractSystem).
 # Spy Tracker для этого типа не используется; пинпойнтер наводится на цель при выдаче.
+# У этого типа нет таймера (duration не используется) — выполнение по факту смерти цели.
 # =====================================================================================
 
 # Medium: убить любого члена экипажа.

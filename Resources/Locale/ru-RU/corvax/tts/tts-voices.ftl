@@ -1,3 +1,12 @@
+# Голоса, доступные на TTS-сервере
+tts-voice-name-denis = Денис (мужской)
+tts-voice-name-irina = Ирина (женский)
+tts-voice-name-alla = Алла (женский)
+tts-voice-name-robot1 = Робот: вокодер
+tts-voice-name-robot2 = Робот: металл
+tts-voice-name-robot3 = Робот: далек
+tts-voice-name-rat = Крыса
+
 tts-voice-name-aidar = Аидар
 tts-voice-name-baya = Байя
 tts-voice-name-kseniya = Ксения

@@ -18,7 +18,7 @@ maximum_width = 30
 
 [game]
 lobbyduration = 240
-map_pool = "CorvaxMapPool"
+map_pool = "SunSetMapPool"
 round_restart_time = 240
 fallbackpreset = "secretpluslow"
 defaultpreset = "secretpluslow"

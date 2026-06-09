@@ -350,6 +350,44 @@ public sealed partial class StationJobsSystem : EntitySystem
         }
     }
 
+    // SunSet-Start
+    /// <summary>
+    /// Registers (or overwrites) a round-start job slot on a station that has already been initialized,
+    /// keeping <see cref="StationJobsComponent.SetupAvailableJobs"/>, the live <see cref="StationJobsComponent.JobList"/>
+    /// and the derived counters in sync. Needed because round-start assignment reads from SetupAvailableJobs,
+    /// while late-join and the lobby UI read from JobList. Used to scale the Bitrunner role to the number of
+    /// its spawn point markers placed on a map.
+    /// </summary>
+    /// <param name="station">Station to add the slot to.</param>
+    /// <param name="job">Job prototype to register.</param>
+    /// <param name="amount">Number of slots available at round start and mid-round.</param>
+    /// <param name="stationJobs">Resolve pattern, station jobs component of the station.</param>
+    public void SetupRoundStartJobSlot(EntityUid station, ProtoId<JobPrototype> job, int amount, StationJobsComponent? stationJobs = null)
+    {
+        if (!Resolve(station, ref stationJobs))
+            return;
+        if (amount <= 0)
+            return;
+
+        stationJobs.SetupAvailableJobs[job] = new[] { amount, amount };
+
+        // Recompute the inferred totals (mirrors OnInit).
+        stationJobs.MidRoundTotalJobs = stationJobs.SetupAvailableJobs.Values
+            .Select(x => Math.Max(x[1], 0))
+            .Sum();
+        stationJobs.OverflowJobs = stationJobs.SetupAvailableJobs
+            .Where(x => x.Value[0] < 0)
+            .Select(x => x.Key)
+            .ToHashSet();
+
+        // Mirror it into the live job list so late-join and the lobby UI see it too.
+        stationJobs.TotalJobs += amount - (stationJobs.JobList.GetValueOrDefault(job) ?? 0);
+        stationJobs.JobList[job] = amount;
+
+        UpdateJobsAvailable();
+    }
+    // SunSet-End
+
     /// <inheritdoc cref="MakeJobUnlimited(Robust.Shared.GameObjects.EntityUid,string,Content.Server.Station.Components.StationJobsComponent?)"/>
     /// <param name="station">Station to make a job unlimited on.</param>
     /// <param name="job">Job to make unlimited.</param>

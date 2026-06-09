@@ -38,6 +38,15 @@ public static class BoundKeyHelper
 
     public static bool TryGetShortKeyName(BoundKeyFunction keyFunction, [NotNullWhen(true)] out string? name)
     {
+        name = null;
+
+        // A control (e.g. a MenuButton without BoundKey set) can hold a default BoundKeyFunction,
+        // whose FunctionName is null. Looking that up would throw a NullReferenceException inside
+        // the input manager's dictionary hashing (BoundKeyFunction.GetHashCode dereferences
+        // FunctionName), so bail out early for an unbound/default function.
+        if (string.IsNullOrEmpty(keyFunction.FunctionName))
+            return false;
+
         if (IoCManager.Resolve<IInputManager>().TryGetKeyBinding(keyFunction, out var binding))
         {
             // can't possibly fit a modifier key in the top button, so omit it

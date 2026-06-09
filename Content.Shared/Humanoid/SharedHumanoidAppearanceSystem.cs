@@ -78,12 +78,12 @@ public abstract class SharedHumanoidAppearanceSystem : EntitySystem
     [Dependency] private readonly SharedIdentitySystem _identity = default!;
 
     // CorvaxGoob-TTS-Start
-    public const string DefaultVoice = "Garithos";
+    public const string DefaultVoice = "Denis";
     public static readonly Dictionary<Sex, string> DefaultSexVoice = new()
     {
-        {Sex.Male, "Garithos"},
-        {Sex.Female, "Maiev"},
-        {Sex.Unsexed, "Myron"},
+        {Sex.Male, "Denis"},
+        {Sex.Female, "Irina"},
+        {Sex.Unsexed, "Robot1"},
     };
     // CorvaxGoob-TTS-End
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";

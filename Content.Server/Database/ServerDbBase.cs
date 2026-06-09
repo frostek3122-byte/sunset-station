@@ -230,6 +230,18 @@ namespace Content.Server.Database
                     _opsLog.Error($"Failed to save character slot {slot} for {userId} after {maxAttempts} attempts: {ex}");
                     return;
                 }
+                // SunSet-Start: overlapping saves can still lose a race on the unique antag/trait index
+                // (the loser inserts a row the winner already committed). Retrying reloads the now-committed
+                // rows so EF reconciles them instead of inserting a duplicate.
+                catch (DbUpdateException) when (attempt < maxAttempts)
+                {
+                }
+                catch (DbUpdateException ex)
+                {
+                    _opsLog.Error($"Failed to save character slot {slot} for {userId} after {maxAttempts} attempts: {ex}");
+                    return;
+                }
+                // SunSet-End
             }
         }
 
@@ -479,17 +491,29 @@ namespace Content.Server.Database
                     .Select(j => new Job { JobName = j.Key, Priority = (DbJobPriority) j.Value })
             );
 
-            profile.Antags.Clear();
+            // SunSet-Start: reconcile antags/traits in place instead of clearing and re-adding.
+            // Clearing then re-adding deletes every row and inserts a fresh one with the same
+            // (profile_id, antag_name/trait_name) value. Concurrent character saves (the message
+            // handler is async void, so saves can overlap) then race on that unique index and throw
+            // "UNIQUE constraint failed". Keeping unchanged rows untouched removes the churn.
+            var antagNames = humanoid.AntagPreferences.Select(a => a.Id).ToHashSet();
+            profile.Antags.RemoveAll(a => !antagNames.Contains(a.AntagName));
+            var existingAntagNames = profile.Antags.Select(a => a.AntagName).ToHashSet();
             profile.Antags.AddRange(
-                humanoid.AntagPreferences
-                    .Select(a => new Antag { AntagName = a })
+                antagNames
+                    .Where(name => !existingAntagNames.Contains(name))
+                    .Select(name => new Antag { AntagName = name })
             );
 
-            profile.Traits.Clear();
+            var traitNames = humanoid.TraitPreferences.Select(t => t.Id).ToHashSet();
+            profile.Traits.RemoveAll(t => !traitNames.Contains(t.TraitName));
+            var existingTraitNames = profile.Traits.Select(t => t.TraitName).ToHashSet();
             profile.Traits.AddRange(
-                humanoid.TraitPreferences
-                        .Select(t => new Trait { TraitName = t })
+                traitNames
+                    .Where(name => !existingTraitNames.Contains(name))
+                    .Select(name => new Trait { TraitName = name })
             );
+            // SunSet-End
 
             profile.Loadouts.Clear();
 

@@ -30,7 +30,7 @@ spy-objective-contracts-desc = Берите и выполняйте контра
 
 # Контракты
 spy-contract-surveillance-telecoms-name = Слежка: Телекоммуникации
-spy-contract-surveillance-telecoms-desc = Установите Spy Tracker на телеком-сервер и удерживайте его рядом 5 минут.
+spy-contract-surveillance-telecoms-desc = Установите Spy Tracker на телеком-сервер и удерживайте его рядом нужное время.
 spy-contract-sabotage-smes-name = Саботаж: SMES
 spy-contract-sabotage-smes-desc = Примените Spy Tracker на SMES, чтобы разрядить его.
 
@@ -179,6 +179,12 @@ spy-contract-collect-research-name = Сбор данных: Научный се�
 spy-contract-collect-research-desc = Примените Spy Tracker на научный сервер, чтобы украсть исследования.
 spy-contract-collect-telecoms-name = Сбор данных: Телеком-сервер
 spy-contract-collect-telecoms-desc = Примените Spy Tracker на телеком-сервер, чтобы перехватить трафик.
+spy-contract-collect-valuable-name = Сбор данных: Ценный предмет
+spy-contract-collect-valuable-desc = Примените Spy Tracker на ценный предмет, чтобы скопировать его данные.
+
+# === Контракты: слежка за ценными предметами ===
+spy-contract-watch-valuable-name = Слежка: Ценный предмет
+spy-contract-watch-valuable-desc = Установите жучок на ценный предмет и держитесь рядом с ним нужное время.
 
 # === Контракты: заказное убийство ===
 spy-contract-kill-crew-name = Убийство: член экипажа

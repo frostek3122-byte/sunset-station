@@ -93,6 +93,10 @@ namespace Content.Client.Options.UI.Tabs
 
         private BindButton? _currentlyRebinding;
 
+        // Snapshot of the binding that was on the button when a rebind started,
+        // so the rebind can be cancelled and the previous binding restored.
+        private KeyBindingRegistration? _currentlyRebindingPrevious;
+
         private readonly Dictionary<BoundKeyFunction, KeyControl> _keyControls =
             new();
 
@@ -408,9 +412,42 @@ namespace Content.Client.Options.UI.Tabs
         {
             base.ExitedTree();
 
+            // If the menu is closed (or loses focus) mid-rebind, abort it.
+            // Otherwise _currentlyRebinding stays set and, once the tab is shown
+            // again, FirstChanceOnKeyEvent swallows every key press, making it
+            // impossible to close the menu or assign any key.
+            CancelRebind();
+
             _inputManager.FirstChanceOnKeyEvent -= InputManagerOnFirstChanceOnKeyEvent;
             _inputManager.OnKeyBindingAdded -= OnKeyBindAdded;
             _inputManager.OnKeyBindingRemoved -= OnKeyBindRemoved;
+        }
+
+        private void CancelRebind()
+        {
+            if (_currentlyRebinding == null)
+            {
+                return;
+            }
+
+            var button = _currentlyRebinding;
+            var previous = _currentlyRebindingPrevious;
+
+            _currentlyRebinding = null;
+            _currentlyRebindingPrevious = null;
+
+            // Restore the binding that was removed when the rebind started.
+            if (previous != null)
+            {
+                _deferCommands.Add(() =>
+                {
+                    _inputManager.RegisterBinding(previous);
+                    _inputManager.SaveToUserData();
+                });
+            }
+
+            // Reset the "press a key" prompt back to the actual binding text.
+            UpdateKeyControl(button.KeyControl);
         }
 
         private void OnKeyBindRemoved(IKeyBinding obj)
@@ -441,6 +478,7 @@ namespace Content.Client.Options.UI.Tabs
             if (_currentlyRebinding == keyControl.BindButton1 || _currentlyRebinding == keyControl.BindButton2)
             {
                 _currentlyRebinding = null;
+                _currentlyRebindingPrevious = null;
             }
         }
 
@@ -461,6 +499,13 @@ namespace Content.Client.Options.UI.Tabs
             }
 
             var key = keyEvent.Key;
+
+            // Escape cancels the rebind (and restores the previous binding) instead of being bound.
+            if (key == Keyboard.Key.Escape)
+            {
+                CancelRebind();
+                return;
+            }
 
             // Figure out modifiers based on key event.
             // TODO: this won't allow for combinations with keys other than the standard modifier keys,
@@ -527,15 +572,33 @@ namespace Content.Client.Options.UI.Tabs
             }
 
             _currentlyRebinding = button;
+            _currentlyRebindingPrevious = null;
             _currentlyRebinding.Button.Text = Loc.GetString("ui-options-key-prompt");
 
             if (button.Binding != null)
             {
+                var binding = button.Binding;
+
+                // Remember the previous binding so the rebind can be cancelled (e.g. via Escape).
+                _currentlyRebindingPrevious = new KeyBindingRegistration
+                {
+                    Function = binding.Function,
+                    BaseKey = binding.BaseKey,
+                    Mod1 = binding.Mod1,
+                    Mod2 = binding.Mod2,
+                    Mod3 = binding.Mod3,
+                    Priority = binding.Priority,
+                    Type = binding.BindingType,
+                    CanFocus = binding.CanFocus,
+                    CanRepeat = binding.CanRepeat,
+                    AllowSubCombs = binding.AllowSubCombs,
+                };
+
                 _deferCommands.Add(() =>
                 {
                     // Have to do defer this or else there will be an exception in InputManager.
                     // Because this IS fired from an input event.
-                    _inputManager.RemoveBinding(button.Binding);
+                    _inputManager.RemoveBinding(binding);
                 });
             }
         }

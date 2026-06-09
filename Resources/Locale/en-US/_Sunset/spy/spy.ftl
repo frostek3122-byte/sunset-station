@@ -30,7 +30,7 @@ spy-objective-contracts-desc = Accept and complete contracts from your Spy Uplin
 
 # Contracts
 spy-contract-surveillance-telecoms-name = Surveillance: Telecoms
-spy-contract-surveillance-telecoms-desc = Plant your Spy Tracker on a telecommunications server and keep it running for 5 minutes.
+spy-contract-surveillance-telecoms-desc = Plant your Spy Tracker on a telecommunications server and keep it running for the required time.
 spy-contract-sabotage-smes-name = Sabotage: SMES
 spy-contract-sabotage-smes-desc = Use your Spy Tracker on a SMES unit to discharge it.
 
@@ -179,6 +179,12 @@ spy-contract-collect-research-name = Collect data: Research server
 spy-contract-collect-research-desc = Use your Spy Tracker on a research server to steal its research.
 spy-contract-collect-telecoms-name = Collect data: Telecoms server
 spy-contract-collect-telecoms-desc = Use your Spy Tracker on a telecoms server to intercept its traffic.
+spy-contract-collect-valuable-name = Collect data: Valuable item
+spy-contract-collect-valuable-desc = Use your Spy Tracker on a valuable item to copy its data.
+
+# === Contracts: surveil valuables ===
+spy-contract-watch-valuable-name = Surveillance: Valuable item
+spy-contract-watch-valuable-desc = Plant a bug on a valuable item and stay close to it for the required time.
 
 # === Contracts: assassinate ===
 spy-contract-kill-crew-name = Assassinate: Crew member
