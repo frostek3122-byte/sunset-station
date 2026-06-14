@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: MIT
+
+# ===========================================================================
+# Homelander - a near-invulnerable flying superhuman antagonist.
+# Spawn the MobHomelander entity (spawn menu / admin) and it becomes a
+# takeable solo-antagonist ghost role with all powers baked in.
+# ===========================================================================
+
+# --- 75% damage reduction on everything; radiation only 20% (his weak point) -
+- type: damageModifierSet
+  id: Homelander
+  coefficients:
+    Blunt: 0.25
+    Slash: 0.25
+    Piercing: 0.25
+    Heat: 0.25
+    Shock: 0.25
+    Cold: 0.25
+    Caustic: 0.25
+    Poison: 0.25
+    Bloodloss: 0.25
+    Asphyxiation: 0.25
+    Radiation: 0.8
+
+# --- Heat-vision action (channelled beam that follows the cursor) ----------
+- type: entity
+  parent: BaseAction
+  id: ActionHomelanderHeatVision
+  name: Heat Vision
+  description: Channel searing red beams from your eyes and sweep them across your foes.
+  components:
+  - type: Action
+    useDelay: 8
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Wizard/actions.rsi
+      state: fireball
+  - type: InstantAction
+    event: !type:HomelanderHeatVisionEvent
+      duration: 6
+      range: 15
+      damage:
+        types:
+          Heat: 4.5
+
+# --- Scream: knocks everyone around prone (no stun) ------------------------
+- type: entity
+  parent: BaseAction
+  id: ActionHomelanderScream
+  name: Intimidating Scream
+  description: Let out a deafening scream that knocks everyone around you off their feet.
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+      state: shriek_resonant
+  - type: InstantAction
+    event: !type:HomelanderScreamEvent
+      range: 5
+      knockdownSeconds: 3
+
+# --- Flight with a 2s cooldown (so it can't be spammed) --------------------
+- type: entity
+  parent: ActionToggleFlight
+  id: ActionHomelanderFlight
+  components:
+  - type: Action
+    useDelay: 2
+
+# --- The Homelander mob ----------------------------------------------------
+- type: entity
+  parent: MobHuman
+  id: MobHomelander
+  name: Патриот
+  description: An impossibly powerful superhuman. The greatest hero in the world. Or so he believes.
+  suffix: Homelander, Antagonist
+  components:
+  # Marks him as Homelander; applies the body-wide damage resistance on spawn.
+  - type: Homelander
+  # Thermal vision (toggle action) - white tint, no red glow.
+  - type: ThermalVision
+    color: "#FFFFFF"
+    lightRadius: 0
+  # Hears whispers from far away.
+  - type: HyperHearing
+  # Full space survival.
+  - type: BreathingImmunity
+  - type: PressureImmunity
+  # Temperature immunity: thresholds widened so cold/heat can't hurt him
+  # (the marker TemperatureImmunity component isn't read by the temp system here).
+  - type: Temperature
+    coldDamageThreshold: 0
+    heatDamageThreshold: 100000
+  # Flight (2s cooldown via a custom action so it can't be spammed).
+  - type: Flight
+    staminaDrainRate: 4.3
+    toggleAction: ActionHomelanderFlight
+  # Innate abilities (granted on MapInit)
+  - type: ActionGrant
+    actions:
+    - ActionHomelanderHeatVision
+    - ActionHomelanderScream
+  # Near invulnerability
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: Homelander
+  # Regeneration - heals Brute/Burn, with extra-fast puncture (Piercing) regen
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    splitBehavior: SplitEnsureAllDamagedAndOrganic
+    damage:
+      groups:
+        Burn: -3
+      types:
+        Blunt: -3
+        Slash: -3
+        Piercing: -3
+        Asphyxiation: -3
+        Bloodloss: -3
+  # Super strength (unarmed) - shatters structures
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 25
+        Structural: 150
+  # Super speed
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 5
+    baseSprintSpeed: 8
+  # 70% stamina damage reduction (worn: false -> protects himself, not a wearer)
+  - type: StaminaResistance
+    damageCoefficient: 0.3
+    worn: false
+  # 150 HP to crit, 250 to death
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical
+      250: Dead
+  # Resistant to explosions (75%)
+  - type: ExplosionResistance
+    damageCoefficient: 0.25
+  # Takeable solo-antagonist ghost role
+  - type: GhostRole
+    name: ghost-role-information-homelander-name
+    description: ghost-role-information-homelander-description
+    rules: ghost-role-information-homelander-rules
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+
+# --- Costume (American-superhero look, equipped on takeover) ----------------
+- type: startingGear
+  id: HomelanderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCapFormal
+    neck: ClothingNeckCloakCap
+    gloves: ClothingHandsGlovesColorWhite
+    shoes: ClothingShoesBootsCowboyWhite
