@@ -21,7 +21,6 @@ using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Pinpointer;
 using Content.Server.Stunnable;
-using Content.Shared._EinsteinEngines.HeightAdjust;
 using Content.Shared.Destructible;
 using Content.Shared.Destructible;
 using Content.Shared.Destructible;
@@ -56,6 +55,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System;
 using System.Numerics;
+using Content.Shared.Scaling;
 
 namespace Content.Goobstation.Server.Bingle;
 
@@ -79,7 +79,6 @@ public sealed class BinglePitSystem : EntitySystem
     [Dependency] private readonly ITileDefinitionManager _tiledef = default!;
     [Dependency] private readonly TileSystem _tile = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!;
 
 
     private EntityQuery<BingleComponent> _query;
@@ -270,7 +269,9 @@ public sealed class BinglePitSystem : EntitySystem
 
     private void ScaleUpPit(EntityUid uid, BinglePitComponent component)
     {
-        _heightAdjust.SetScale(uid, Vector2.One * component.Level);
+        EnsureComp<ScaleVisualsComponent>(uid);
+        var appearance = EnsureComp<AppearanceComponent>(uid);
+        _appearance.SetData(uid, ScaleVisuals.Scale, Vector2.One * component.Level, appearance);
     }
 
     private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)
