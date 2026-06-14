@@ -1,0 +1,31 @@
+[net]
+port = 1984
+bindto = "::,0.0.0.0"
+max_connections = 100
+
+[status]
+enabled = true
+
+[game]
+hostname = "Sunset — Эос [RU][MRP]"
+desc = "🌅 Добро пожаловать на Sunset — русскоязычный сервер Space Station 14!\n\n🔥 Новый русскоязычный сервер SS14 с уникальным контентом и активной разработкой!\n\n🧬 Генетика\n🕵️ Шпион\n🚀 Блюспейс-Триннерка\n🏠 Скоро появится хоумлендер\n⚙️ Собственные механики\n📜 Собственные правила\n🎉 Ивенты и обновления\n🤝 Дружелюбное комьюнити\n\n🌇 Не просто очередная станция — новая история начинается здесь.\n\n🚨 Залетай на смену и оставь свой след в истории Sunset!"
+maxplayers = 100
+soft_max_players = 70
+
+[server]
+lobby_name = "🌅 Sunset — Эос 🌇✨[RU][MRP]"
+
+[game.panic_bunker]
+enabled = true
+show_reason = true
+min_account_age = 0
+min_overall_minutes = 0
+deny_vpn = true
+
+[hub]
+advertise = true
+tags = "lang:ru,rp:med,region:eu_e,tts"
+hub_urls = "https://hub.spacestation14.com/"
+
+[auth]
+mode = 1

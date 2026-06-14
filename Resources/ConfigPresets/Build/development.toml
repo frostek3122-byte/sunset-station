@@ -15,13 +15,11 @@
 
 [game]
 # Straight in-game baby
-lobbyenabled = false
-# Dev map for faster loading & convenience
-map = "Dev"
+lobbyenabled = true
 role_timers = false
 
 [events]
-enabled = false
+enabled = true
 
 [ghost]
 role_time = 0.5
