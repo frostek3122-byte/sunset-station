@@ -15,32 +15,31 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System;
-using System.Numerics;
 using Content.Goobstation.Common.Bingle;
 using Content.Goobstation.Shared.Bingle;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Pinpointer;
 using Content.Server.Stunnable;
+using Content.Shared._EinsteinEngines.HeightAdjust;
+using Content.Shared.Destructible;
 using Content.Shared.Destructible;
 using Content.Shared.Destructible;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Destructible;
-using Content.Shared.StepTrigger.Systems;
-using Content.Shared.Stunnable;
-using Content.Shared.Humanoid;
-using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StepTrigger.Systems;
+using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Stunnable;
+using Content.Shared.Stunnable;
+using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -48,12 +47,15 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
+using Content.Shared._EinsteinEngines.HeightAdjust;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using System;
+using System.Numerics;
 
 namespace Content.Goobstation.Server.Bingle;
 
@@ -77,6 +79,8 @@ public sealed class BinglePitSystem : EntitySystem
     [Dependency] private readonly ITileDefinitionManager _tiledef = default!;
     [Dependency] private readonly TileSystem _tile = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!;
+
 
     private EntityQuery<BingleComponent> _query;
     private EntityQuery<BinglePitFallingComponent> _fallingQuery;
@@ -266,9 +270,7 @@ public sealed class BinglePitSystem : EntitySystem
 
     private void ScaleUpPit(EntityUid uid, BinglePitComponent component)
     {
-        EnsureComp<ScaleVisualsComponent>(uid);
-
-        _appearance.SetData(uid, ScaleVisuals.Scale, Vector2.One * component.Level);
+        _heightAdjust.SetScale(uid, Vector2.One * component.Level);
     }
 
     private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)

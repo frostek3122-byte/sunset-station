@@ -418,10 +418,14 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                 if (aLen <= 0.01f || bLen <= 0.01f)
                     continue;
 
-                var angleac = Robust.Shared.Maths.Vector3.CalculateAngle(new Robust.Shared.Maths.Vector3(-a),
-                    new Robust.Shared.Maths.Vector3(-c));
-                var anglebc = Robust.Shared.Maths.Vector3.CalculateAngle(new Robust.Shared.Maths.Vector3(-b),
-                    new Robust.Shared.Maths.Vector3(c));
+                static float CalculateAngle(Vector2 from, Vector2 to)
+                {
+                    var dot = Math.Clamp(Vector2.Dot(Vector2.Normalize(from), Vector2.Normalize(to)), -1f, 1f);
+                    return MathF.Acos(dot);
+                }
+
+                var angleac = CalculateAngle(new Vector2(-a.X, -a.Y), new Vector2(-c.X, -c.Y));
+                var anglebc = CalculateAngle(new Vector2(-b.X, -b.Y), new Vector2(c.X, c.Y));
 
                 var sinac = MathF.Sin(angleac);
                 var sinbc = MathF.Sin(anglebc);

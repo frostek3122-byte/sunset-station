@@ -4,6 +4,7 @@
 
 using System.Numerics;
 using Content.Shared.Genetics.Components;
+using Content.Shared._EinsteinEngines.HeightAdjust;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 
@@ -17,12 +18,11 @@ namespace Content.Server.Genetics;
 /// </summary>
 public sealed class GeneticSizeSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!; // заменяем AppearanceSystem
 
     public override void Initialize()
     {
         base.Initialize();
-
         SubscribeLocalEvent<GeneticSizeComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<GeneticSizeComponent, ComponentShutdown>(OnShutdown);
     }
@@ -36,19 +36,11 @@ public sealed class GeneticSizeSystem : EntitySystem
     {
         if (TerminatingOrDeleted(ent) || ent.Comp.Scale == 0f)
             return;
-
-        // Undo the multiplication so other scale sources are preserved.
         Rescale(ent, 1f / ent.Comp.Scale);
     }
 
     private void Rescale(EntityUid uid, float factor)
     {
-        EnsureComp<ScaleVisualsComponent>(uid);
-        var appearance = EnsureComp<AppearanceComponent>(uid);
-
-        if (!_appearance.TryGetData<Vector2>(uid, ScaleVisuals.Scale, out var oldScale, appearance))
-            oldScale = Vector2.One;
-
-        _appearance.SetData(uid, ScaleVisuals.Scale, oldScale * factor, appearance);
+        _heightAdjust.SetScale(uid, factor);
     }
 }

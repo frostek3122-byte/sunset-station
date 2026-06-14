@@ -20,16 +20,7 @@ public sealed partial class SponsorLoadoutEffect : LoadoutEffect
     {
         reason = null;
 
-        if (session == null)
-            return true;
-
-        var sponsorProtos = GetPrototypes(session, collection);
-        if (!sponsorProtos.Contains(proto.ID))
-        {
-            reason = FormattedMessage.FromMarkupOrThrow(Loc.GetString("loadout-sponsor-only"));
-            return false;
-        }
-
+        // Sunset: спонсорка отключена — спонсорские лоадауты доступны всем.
         return true;
     }
 

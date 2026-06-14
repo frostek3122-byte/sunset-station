@@ -226,14 +226,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             hairStyleId = HairStyles.DefaultHairStyle;
         }
 
-        // CorvaxGoob-Sponsors-Start
-        if (proto.TryIndex(hairStyleId, out MarkingPrototype? hairProto) &&
-            hairProto.SponsorOnly &&
-            !sponsorPrototypes.Contains(hairStyleId))
-        {
-            hairStyleId = HairStyles.DefaultHairStyle;
-        }
-        // CorvaxGoob-Sponsors-End
+        // Sunset: спонсорка отключена — причёски доступны всем, гейт sponsorOnly убран.
 
 
         if (!markingManager.MarkingsByCategory(MarkingCategories.FacialHair).ContainsKey(facialHairStyleId))
@@ -241,14 +234,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             facialHairStyleId = HairStyles.DefaultFacialHairStyle;
         }
 
-        // CorvaxGoob-Sponsors-Start
-        if (proto.TryIndex(facialHairStyleId, out MarkingPrototype? facialHairProto) &&
-            facialHairProto.SponsorOnly &&
-            !sponsorPrototypes.Contains(facialHairStyleId))
-        {
-            facialHairStyleId = HairStyles.DefaultFacialHairStyle;
-        }
-        // CorvaxGoob-Sponsors-End
+        // Sunset: спонсорка отключена — растительность на лице доступна всем, гейт sponsorOnly убран.
 
         var markingSet = new MarkingSet();
         var skinColor = appearance.SkinColor;
@@ -264,7 +250,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
             markingSet.EnsureSpecies(species, skinColor, markingManager);
             markingSet.EnsureSexes(sex, markingManager);
-            markingSet.FilterSponsor(sponsorPrototypes, markingManager); // CorvaxGoob-Sponsors
+            // Sunset: спонсорка отключена — FilterSponsor не вызывается, все маркировки доступны.
         }
 
         return new HumanoidCharacterAppearance(

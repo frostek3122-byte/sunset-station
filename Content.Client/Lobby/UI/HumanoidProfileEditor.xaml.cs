@@ -867,8 +867,7 @@ namespace Content.Client.Lobby.UI
             {
                 var name = Loc.GetString(_species[i].Name);
 
-                if (_species[i].SponsorOnly) // CorvaxGoob-Sponsors
-                    name += SponsorUtils.GetSponsorOnlySuffix();
+                // Sunset: спонсорка отключена — суффикс "только для спонсоров" у видов убран.
 
                 SpeciesButton.AddItem(name, i);
 

@@ -5,12 +5,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Numerics;
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Chat.Systems;
 using Content.Server.Humanoid;
 using Content.Server.Popups;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._EinsteinEngines.HeightAdjust;
 using Content.Shared._Goobstation.Wizard.Mutate;
 using Content.Shared.Chat;
 using Content.Shared.Humanoid;
@@ -21,6 +21,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using System.Numerics;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
@@ -34,6 +35,7 @@ public sealed class HulkSystem : SharedHulkSystem
     [Dependency] private readonly GunSystem _gun = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!;
 
     public override void Initialize()
     {
@@ -144,15 +146,7 @@ public sealed class HulkSystem : SharedHulkSystem
 
     private void Scale(EntityUid uid, float scale)
     {
-        EnsureComp<ScaleVisualsComponent>(uid);
-        var ev = new ScaleCommand.ScaleEntityEvent();
-        RaiseLocalEvent(uid, ref ev);
-
-        var appearanceComponent = EnsureComp<AppearanceComponent>(uid);
-        if (!_appearance.TryGetData<Vector2>(uid, ScaleVisuals.Scale, out var oldScale, appearanceComponent))
-            oldScale = TryComp(uid, out ScaleDataComponent? scaleData) ? scaleData.Scale : Vector2.One;
-
-        _appearance.SetData(uid, ScaleVisuals.Scale, oldScale * scale, appearanceComponent);
+        _heightAdjust.SetScale(uid, scale);
 
         if (!TryComp(uid, out FixturesComponent? manager))
             return;

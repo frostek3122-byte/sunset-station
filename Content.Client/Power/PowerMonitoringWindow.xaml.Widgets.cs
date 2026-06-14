@@ -19,7 +19,6 @@ using Robust.Shared.Utility;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
-using Vector4 = Robust.Shared.Maths.Vector4;
 
 namespace Content.Client.Power;
 
@@ -129,7 +128,7 @@ public sealed partial class PowerMonitoringWindow
             button.BatteryPercentage.Visible = true;
 
             // Set progress bar color based on percentage
-            var color = Color.FromHsv(new Vector4(entry.BatteryLevel.Value * 0.33f, 1, 1, 1));
+            var color = Color.FromHsv(new Vector4(entry.BatteryLevel.Value * 0.33f, 1f, 1f, 1f));
 
             button.BatteryLevel.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = color };
         }

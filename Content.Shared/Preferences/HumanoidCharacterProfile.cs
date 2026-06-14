@@ -567,13 +567,7 @@ namespace Content.Shared.Preferences
                 speciesPrototype = prototypeManager.Index(Species);
             }
 
-            // CorvaxGoob-Sponsors-Start: Reset to human if player not sponsor
-            if (speciesPrototype.SponsorOnly && !sponsorPrototypes.Contains(Species.Id))
-            {
-                Species = SharedHumanoidAppearanceSystem.DefaultSpecies;
-                speciesPrototype = prototypeManager.Index(Species);
-            }
-            // CorvaxGoob-Sponsors-End
+            // Sunset: спонсорка отключена — спонсорские виды доступны всем, сброс на человека убран.
 
             var sex = Sex switch
             {
