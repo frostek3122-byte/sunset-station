@@ -1,0 +1,13 @@
+homelander-welcome = Ты - Хоумлендер! Твоя цель: {$objective}
+homelander-death = Ты погиб как Хоумлендер...
+homelander-arrival-announcement = ВНИМАНИЕ! На борту станции обнаружен Хоумлендер. Будьте осторожны!
+homelander-objective-hope = Надежда: Достигни репутации 95+ и держи её 10 минут
+homelander-objective-dirty-secrets = Грязные секреты: Устрани 3 членов экипажа без свидетелей
+homelander-objective-no-one-escapes = Никто не сбежит: Убей 70% экипажа или уничтожь ключевые системы
+homelander-rescue-reputation = +5 репутации за спасение!
+homelander-kill-witnessed = -15 репутации! Убийство видели!
+homelander-status-idol = Ты стал Кумиром! Все тебя обожают!
+homelander-status-hero = Ты настоящий Герой!
+homelander-status-suspicious = Тебя подозревают... Будь осторожнее.
+homelander-status-monster = Ты Монстр! Все тебя боятся!
+homelander-ability-purchased = Способность "{$ability}" куплена!

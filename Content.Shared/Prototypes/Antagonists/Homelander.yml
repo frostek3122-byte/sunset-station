@@ -1,0 +1,8 @@
+- type: antagonist
+  id: Homelander
+  name: roles-antag-homelander-name
+  description: roles-antag-homelander-desc
+  antagonistWhitelist:
+  - Homelander
+  setPreference: true
+  objective: roles-antag-homelander-objective

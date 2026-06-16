@@ -1,0 +1,95 @@
+- type: homelanderAbility
+  id: HomelanderSuperStrength
+  name: Super Strength
+  description: Удар с огромной силой, пробивающий стены
+  vCost: 20
+  cost: 2
+  damage: 50
+  cooldown: 5
+  duration: 0
+  range: 2
+  effectType: melee
+
+- type: homelanderAbility
+  id: HomelanderFlight
+  name: Flight
+  description: Возможность летать
+  vCost: 5
+  cost: 3
+  damage: 0
+  cooldown: 0
+  duration: 30
+  range: 0
+  effectType: movement
+
+- type: homelanderAbility
+  id: HomelanderHeatVision
+  name: Heat Vision
+  description: Лазерные лучи из глаз
+  vCost: 15
+  cost: 2
+  damage: 35
+  cooldown: 3
+  duration: 0
+  range: 15
+  effectType: ranged
+
+- type: homelanderAbility
+  id: HomelanderXRayVision
+  name: X-Ray Vision
+  description: Видеть сквозь стены
+  vCost: 10
+  cost: 2
+  damage: 0
+  cooldown: 0
+  duration: 20
+  range: 0
+  effectType: vision
+
+- type: homelanderAbility
+  id: HomelanderInvulnerability
+  name: Invulnerability
+  description: Временная неуязвимость
+  vCost: 30
+  cost: 3
+  damage: 0
+  cooldown: 60
+  duration: 10
+  range: 0
+  effectType: defense
+
+- type: homelanderAbility
+  id: HomelanderSuperSpeed
+  name: Super Speed
+  description: Передвижение с огромной скоростью
+  vCost: 10
+  cost: 2
+  damage: 0
+  cooldown: 0
+  duration: 15
+  range: 0
+  effectType: movement
+
+- type: homelanderAbility
+  id: HomelanderSuperHearing
+  name: Super Hearing
+  description: Слышать разговоры на большой дистанции
+  vCost: 5
+  cost: 1
+  damage: 0
+  cooldown: 0
+  duration: 60
+  range: 50
+  effectType: sensory
+
+- type: homelanderAbility
+  id: HomelanderFreezeBreath
+  name: Freeze Breath
+  description: Замораживать врагов дыханием
+  vCost: 20
+  cost: 2
+  damage: 15
+  cooldown: 8
+  duration: 5
+  range: 5
+  effectType: ranged
